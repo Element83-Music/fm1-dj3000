@@ -75,7 +75,7 @@ python3 tests/check_package.py app/build/fm1dj3000-1.3.fwsc
 
 ## Licence and credits
 
-MPL-2.0 ([LICENSE](LICENSE)). Copyright (C) 2026 Francisco Outón, and Element-83 for the changes in FM1-DJ3000.
+MPL-2.0 ([LICENSE](LICENSE)). Copyright (C) 2026 Francisco Outón, and Element 83 for the changes in FM1-DJ3000.
 
 - [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
   [felucca-bsp](https://github.com/hugelton/felucca-bsp) by Leo Kuroshita (Hügelton Instruments), both MPL-2.0.
