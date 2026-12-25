@@ -16,8 +16,8 @@ UPPER KEYS, white                       UPPER KEYS, black (hold = slip roll)
 ==========================================
 KNOBS
   SELECT  tempo, -10% to +10% (pauses briefly at 0)
-  ALGO    loop size       PRESET  jog (playing: bend, paused: search)
-  K1      waveform zoom   K2      beat jump size     K3  move through the track (paused)
+  ALGORITHM  loop size    PRESETS  jog (playing: bend, paused: search)
+  KNOB 1  waveform zoom   KNOB 2  beat jump size   KNOB 3  move through the track (paused)
 ==========================================
 BUTTONS
   ENV  key lock    LFO  slip    SEQ  tempo back to 0    PLAY  play / pause
@@ -35,9 +35,9 @@ JAM: several FM-1s in time, over their own WiFi
   Turning the pitch knob also turns SYNC off.
   With JAM on, play from a USB stick: pads over the computer's cable will gap.
 
-BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESET: a page   SEL: sort
+BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESETS: a page   SEL: sort
           A track loads only while the deck is paused.
-SETTINGS  MUSIC FROM: turn PRESET to USB STICK or COMPUTER, press SAVE. It is remembered.
+SETTINGS  MUSIC FROM: turn PRESETS to USB STICK or COMPUTER, press SAVE. It is remembered.
 ==========================================
 GOOD TO KNOW
   MP3 only. Cues you set on the FM-1 last until you load another track.

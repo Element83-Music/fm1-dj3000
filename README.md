@@ -21,6 +21,12 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
   its own update loader. If an FM-1 does not start, hold OCT- while you switch it on and install again.
 - It works on both kinds of FM-1, with flash chip 0x856014 and with 0xB36014.
 
+## What has been tested
+
+- **On real FM-1s:** playing from a Mac, and two FM-1s in sync.
+- **Only in the simulator:** playing from a USB stick, and more than two FM-1s in a jam. If you try either, please say how it
+  went.
+
 ## Playing
 
 **[Player's guide](docs/GUIDE.md)** · [every control on one page](CONTROLS.txt) · [how it works](docs/HOW-IT-WORKS.md)
@@ -28,8 +34,8 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 To begin:
 
 1. **From a USB stick:** export tracks to it from rekordbox (FAT32 or exFAT). The FM-1 gives the stick no power, so use
-   a powered OTG Y-cable or a powered hub. HOME opens the tracks, SELECT picks, SAVE loads, G plays.
-2. **From a Mac:** press GLO, turn PRESET on MUSIC FROM to COMPUTER and press SAVE. Then on the Mac:
+   a powered OTG Y-cable or a powered hub. Not tested on a real FM-1 yet. HOME opens the tracks, SELECT picks, SAVE loads, G plays.
+2. **From a Mac:** press GLO, turn PRESETS on MUSIC FROM to COMPUTER and press SAVE. Then on the Mac:
    `pip3 install mido python-rtmidi` once, and `python3 tools/fm1_drive.py --kbps 128 /Volumes/YOUR_STICK`
    (any folder with a rekordbox export in it; `--kbps` needs ffmpeg). For several FM-1s on one Mac:
    `python3 tools/fm1_two.py /Volumes/YOUR_STICK`, with MP3s of 128 kb/s.

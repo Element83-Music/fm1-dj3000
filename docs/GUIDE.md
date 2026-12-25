@@ -5,7 +5,7 @@ key, to print. [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains what happens inside.
 
 ## What you need
 
-- An M-VAVE FM-1 with FM1-DJ3000 on it. For a jam, two to six of them.
+- An M-VAVE FM-1 with FM1-DJ3000 on it. For a jam, two to six of them (tested on real units with two).
 - Tracks as MP3s, prepared in rekordbox and exported to a USB stick. The export carries the beat grids, cues and
   waveforms. A stick with only MP3 files on it does not work.
 - A powered OTG Y-cable or powered USB hub for the stick, because the FM-1 gives it no power. Or a Mac and a USB cable.
@@ -13,18 +13,20 @@ key, to print. [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains what happens inside.
 
 ## Your first track, from a USB stick
 
+> Not tested on a real FM-1 yet, only in the simulator. If the stick does not work for you, play from a Mac.
+
 1. Put the stick on the powered cable or hub and plug that into the FM-1.
 2. Press HOME to open the list. It shows ALL TRACKS and your playlists.
 3. Turn SELECT to a playlist and press SAVE to open it. OCT- goes back.
 4. Turn SELECT to a track and press SAVE. It loads, and the deck shows.
 5. Press the lowest G key, or the PLAY button. Press again to pause.
 
-A track loads only while the deck is paused. In the list, PRESET moves a screen at a time and SEL changes the order:
+A track loads only while the deck is paused. In the list, PRESETS moves a screen at a time and SEL changes the order:
 playlist order, by artist, by BPM.
 
 ## Your first track, from a Mac
 
-1. On the FM-1, press GLO. Turn SELECT to MUSIC FROM, turn PRESET to COMPUTER and press SAVE. The FM-1 restarts and
+1. On the FM-1, press GLO. Turn SELECT to MUSIC FROM, turn PRESETS to COMPUTER and press SAVE. The FM-1 restarts and
    remembers this.
 2. On the Mac, once: install Python 3 and ffmpeg, then run `pip3 install mido python-rtmidi` in Terminal.
 3. Quit any other program that uses the FM-1, such as M-Flasher.
@@ -51,7 +53,7 @@ be 128 kb/s already. Ctrl-C stops either one. To go back to a stick, set MUSIC F
 - **CUE (F):** while paused, it sets the cue point where you are. Hold it there and the track plays until you let go.
   While playing, it goes back to the cue point and stops.
 - **Nudge (A slower, B faster):** while playing, holding one bends the track to line it up. While paused, it searches.
-- **PRESET** does the same as a jog wheel. **K3** moves quickly through a paused track.
+- **PRESETS** does the same as a jog wheel. **KNOB 3** moves quickly through a paused track.
 - **SELECT** sets the tempo, -10 % to +10 %. SEQ puts it back to 0. ENV is key lock: the tempo changes, the key does not.
 
 ### Hot cues and memory cues
@@ -68,14 +70,14 @@ be 128 kb/s already. Ctrl-C stops either one. To go back to a stick, set MUSIC F
 - **Upper black keys** are slip rolls: hold one to repeat 1/16 to 2 beats. When you let go, the track is where it would have
   been anyway.
 - **LFO** is slip: loops and hot cues play over the top while the track keeps its place underneath.
-- **D** and **E** jump back and forward. K2 sets how far, from 1 to 64 beats.
+- **D** and **E** jump back and forward. KNOB 2 sets how far, from 1 to 64 beats.
 - **QUANTIZE** (the top G) puts cues, loops and jumps on the beat. Leave it on unless you want them exactly where you press.
 
 ## Your first jam
 
 You need two or more FM-1s. The other ones can run FM1-DJ3000 or any firmware that speaks FM1-JAM.
 
-1. On one FM-1, press GLO, turn SELECT to JAM, turn PRESET to HOST and press SAVE. It restarts and shows HOSTING.
+1. On one FM-1, press GLO, turn SELECT to JAM, turn PRESETS to HOST and press SAVE. It restarts and shows HOSTING.
 2. On each of the others do the same with JOIN. They show LOOKING, then JOINED. Leave their decks paused until they do.
 3. Load a track on each.
 4. Press PLAY on one. It shows LEADING, and its tempo and beat are now everybody's.
@@ -109,7 +111,7 @@ The small +1, +2 beside it is how many others are in the jam.
 
 ## Settings (GLO)
 
-SELECT picks a row, PRESET changes it.
+SELECT picks a row, PRESETS changes it.
 
 | Row | Choices |
 |---|---|

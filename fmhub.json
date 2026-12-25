@@ -1,5 +1,5 @@
 {
-  "what": "One DJ deck per FM-1 that plays the MP3s of a rekordbox USB stick or your computer: hot cues, loops, slip rolls, beat jump, key lock, waveforms. Up to six FM-1s lock to one beat over their own WiFi. A USB stick needs a powered OTG Y-cable. Made from DJ-FM 1500 by Francisco Outón.",
+  "what": "One DJ deck per FM-1 that plays the MP3s of a rekordbox USB stick or your computer: hot cues, loops, slip rolls, beat jump, key lock, waveforms. Up to six FM-1s lock to one beat over their own WiFi. Tested on real FM-1s from a Mac and with two in sync. Playing from a USB stick is not tested on a real unit yet, and needs a powered OTG Y-cable. Made from DJ-FM 1500 by Francisco Outón.",
   "displayname": "FM1-DJ3000",
   "author": "Element-83",
   "kinds": [
