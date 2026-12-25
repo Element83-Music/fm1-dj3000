@@ -1,0 +1,29 @@
+# the pictures in docs/: the deck in sync, the tracks, the settings
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+shot tracks.png
+tap SAVE
+wait 1500
+expect loaded 1
+jampeer lead 143000
+wait 2500
+tapkey 16
+wait 1000
+tap SEL
+wait 5000
+expect sync 1
+shot deck.png
+tap GLO
+wait 200
+shot settings.png

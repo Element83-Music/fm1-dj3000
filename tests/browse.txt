@@ -1,0 +1,63 @@
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+expect rows 4
+shot folders.png
+turn SELECT 3
+tap SAVE
+wait 100
+expect rows 2
+shot infolder.png
+turn SELECT 1
+tap SAVE
+wait 100
+expect rows 1
+tap SAVE
+wait 300
+expect in_tracks 1
+expect tracks 1
+tap OCT-
+wait 50
+expect in_tracks 0
+tap OCT-
+wait 50
+expect rows 2
+tap OCT-
+wait 50
+expect rows 4
+tap OCT-
+wait 50
+expect rows 4
+tap SAVE
+wait 200
+expect rows 2
+tap SAVE
+wait 300
+expect tracks 2
+tap SEL
+wait 100
+tap SEL
+wait 400
+shot sortbpm.png
+tap SAVE
+wait 1000
+expect audio 4
+expect loaded 2
+tapkey 2
+wait 500
+# playing: no load, browsing goes on, and PRESET there does not bend
+tap HOME
+turn PRESET 1
+expect pitch100 0
+tap SAVE
+wait 200
+expect loaded 2
+expect playing 1
+wait 1000
+expect skips 0
+usbdisk out
+wait 3000
+expect lib 0
+shot gone.png

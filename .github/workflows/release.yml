@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MPL-2.0
+# A tag vX.Y builds the package from this source on GitHub, signed, and puts it on a release (The Firmware Hub's shared
+# builder), so the Hub can show it as built from source.
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      sdk: true
+      build: |
+        set -eu
+        sudo apt-get install -y -qq libfribidi0
+        ./build.sh --release "${GITHUB_REF_NAME#v}"
+        python3 tests/check_package.py app/build/fm1dj3000-*.fwsc
+      packages: app/build/fm1dj3000-*.fwsc

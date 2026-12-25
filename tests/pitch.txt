@@ -1,0 +1,66 @@
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+expect tempo 0
+turn SELECT 3
+expect tempo 15
+spin SELECT 10
+expect tempo 215
+spin SELECT 60
+wait 50
+expect tempo 1000
+expect bpm100 15400
+spin SELECT 5
+expect tempo 1000
+shot plus10.png
+spin SELECT -60
+wait 20
+expect tempo 0
+# the stop at 0: held a moment, then on past
+turn SELECT -1 10
+expect tempo 0
+wait 400
+turn SELECT -2
+expect tempo -10
+spin SELECT -80
+wait 20
+expect tempo -1000
+expect bpm100 12600
+tapkey 2
+wait 4000
+expect position >3830
+expect position <3990
+expect audio_err >-6
+expect audio_err <6
+tap ENV
+expect keylock 1
+wait 2000
+expect audio_err >-6
+expect audio_err <6
+# nudge: 4 % while held, then back
+key 6 down
+wait 200
+expect pitch100 -600
+key 6 up
+wait 30
+expect pitch100 -1000
+expect tempo -1000
+turn PRESET -2
+wait 20
+expect pitch100 -1400
+wait 600
+expect pitch100 -1000
+tap SEQ
+wait 20
+expect tempo 0
+expect pitch100 0
+expect skips 0

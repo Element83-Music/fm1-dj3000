@@ -1,0 +1,119 @@
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+shot set.png
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+# a drum machine leads at 143; the track is 140
+jampeer lead 143000
+wait 2500
+expect jam 3
+expect peers 1
+tapkey 14
+wait 2000
+expect tempo 0
+tap SEL
+wait 100
+expect sync 1
+expect tempo 214
+wait 6000
+shot sync.png
+expect apart >-60
+expect apart <60
+# nudged: it stays there
+key 6 down
+wait 700
+key 6 up
+wait 3000
+expect apart >200
+wait 8000
+expect apart >200
+expect apart <360
+# the leader's tempo moves
+jampeer tempo 138000
+wait 3000
+expect tempo -143
+expect apart >180
+expect apart <380
+# a loop, a roll, a beat jump: still there
+tapkey 7
+wait 5000
+tapkey 7
+key 13 down
+wait 700
+key 13 up
+wait 3000
+expect apart >180
+expect apart <380
+tapkey 11
+wait 3000
+expect sync 1
+expect apart >150
+expect apart <400
+# let go: the tempo stays, then the leader changes and we do not
+tap SEL
+wait 50
+expect sync 0
+expect tempo -143
+expect playing 1
+jampeer tempo 145000
+wait 2000
+expect tempo -143
+# again on: straight to its beat
+tap SEL
+wait 5000
+expect tempo 357
+expect apart >-60
+expect apart <60
+# by hand: it lets go
+turn SELECT 1
+expect sync 0
+# out of reach
+jampeer tempo 118000
+wait 1000
+tap SEL
+wait 50
+expect sync 0
+# half time
+jampeer tempo 284000
+wait 1000
+tap SEL
+wait 5000
+expect mult 2
+expect tempo 143
+expect apart >-80
+expect apart <80
+tap SEL
+# with JAM on nothing is preloaded: the first hot cue of a track starts with a gap of up to three blocks (17 ms)
+expect skips <4
+# QUANTIZE off: the tempo only
+tapkey 26
+jampeer tempo 142000
+wait 1000
+key 6 down
+wait 900
+key 6 up
+tap SEL
+wait 3000
+expect tempo 143
+expect sync 1
+expect skips <4
+# the leader goes: the beat goes on, the track too
+jampeer out
+wait 9000
+expect playing 1
+expect tempo 143
+expect peers 0
+expect heap_kb >15

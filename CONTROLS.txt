@@ -1,0 +1,45 @@
+FM1-DJ3000 for the M-VAVE FM-1: controls
+==========================================
+LOWER KEYS, white                       LOWER KEYS, black
+  F  CUE (hold on the cue: plays)         F#  LOOP IN
+  G  PLAY / PAUSE                         G#  LOOP OUT
+  A  nudge slower  (paused: search back)  A#  RELOOP / EXIT
+  B  nudge faster  (paused: search on)    C#  loop half    (no loop: beat jump size)
+  C  4-beat loop on / off                 D#  loop double  (no loop: beat jump size)
+  D  beat jump back
+  E  beat jump forward
+==========================================
+UPPER KEYS, white                       UPPER KEYS, black (hold = slip roll)
+  F G A B C D E F = hot cues A to H       F# 1/16   G# 1/8   A# 1/4
+  top G = QUANTIZE on / off               C# 1/2    D# 1 beat    top F# 2 beats
+  Empty hot cue: press to set it. Hold REC and press one: clears it.
+==========================================
+KNOBS
+  SELECT  tempo, -10% to +10% (pauses briefly at 0)
+  ALGO    loop size       PRESET  jog (playing: bend, paused: search)
+  K1      waveform zoom   K2      beat jump size     K3  move through the track (paused)
+==========================================
+BUTTONS
+  ENV  key lock    LFO  slip    SEQ  tempo back to 0    PLAY  play / pause
+  REC  set a memory cue here (on one already: removes it)
+  OCT- / OCT+  previous / next memory cue      SEL  SYNC (see JAM)
+  HOME  deck / browse          GLO  settings, again for diagnostics
+==========================================
+JAM: several FM-1s in time, over their own WiFi
+  GLO, JAM: one unit HOST, the others JOIN, press SAVE. Each restarts.
+  A unit looks for the host only while its deck is paused.
+  First to press PLAY leads. Hold FX to take the lead.
+  SEL once:  SYNC on, your BPM and beat follow the leader (QUANTIZE off: BPM only)
+  A / B:     nudge, and it stays where you leave it
+  SEL again: SYNC off, your BPM is kept
+  Turning the pitch knob also turns SYNC off.
+  With JAM on, play from a USB stick: pads over the computer's cable will gap.
+
+BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESET: a page   SEL: sort
+          A track loads only while the deck is paused.
+SETTINGS  MUSIC FROM: turn PRESET to USB STICK or COMPUTER, press SAVE. It is remembered.
+==========================================
+GOOD TO KNOW
+  MP3 only. Cues you set on the FM-1 last until you load another track.
+  There is no mixer, EQ, effects or reverse.
+  Made from DJ-FM 1500 by Francisco Outon (MPL-2.0). Not a Pioneer DJ / AlphaTheta product.

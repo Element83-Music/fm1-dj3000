@@ -1,0 +1,26 @@
+# FM1-DJ3000's build settings (fm1-base's tools/build.py: ../build.sh)
+name = "FM1DJ3000"             # the build's files: fm1dj3000.fwsc
+id_prefix = "FM-1_3325"        # package identity (D-E-C-K on a phone keypad)
+usb_manufacturer = "FM-1 community"
+usb_product = "FM1-DJ3000"
+title = "FM1-DJ3000"
+wifi = true                    # Jam: one FM-1 makes the network, the others join it (app/jam.c, fm1jam.c)
+net = ["net_jam.c"]
+heap_kb = 248                  # the heap: 248 KB in the pool and 8 in .bss
+heap2_kb = 8
+pool_spare = 2048
+usb_audio_in = false
+usb_audio_out = false
+cache_ram_ways = 4             # 16 KB of the data cache as RAM: the waveforms
+usb_host = true                # USB sticks through a powered hub (app/usbmsc.c; patches/0001 on felucca-bsp)
+#soft_double = true             # the deck counts its place in doubles (the main loop only), as DJ-FM 1500 does
+device_include = ["inc"]       # <string.h>, <stdlib.h>: the toolchain has none
+tagline = "one DJ deck per FM-1, up to six in sync over WiFi"
+install = "https://thefirmwarehub.com/"
+repo = "https://github.com/Element83-music/fm1-dj3000"
+licence = "MPL-2.0"
+credits = "Made from DJ-FM 1500 by Francisco Outon, on fm1-base and felucca-bsp (Felucca by Leo Kuroshita, Hugelton Instruments)."
+author = "Element-83"        # the maker name on the Hub
+screenshot = "docs/card.png"
+description = "FM1-DJ3000 turns the M-VAVE FM-1 into one DJ deck for the MP3s of a rekordbox USB stick or your computer: tempo, key lock, cue, hot cues A-H, memory cues, loops, slip, slip rolls, quantize, beat jump, waveforms and playlists. Up to six FM-1s share one beat over their own WiFi. Not affiliated with AlphaTheta, Pioneer DJ or M-VAVE."
+tags = ["utility", "controller"]

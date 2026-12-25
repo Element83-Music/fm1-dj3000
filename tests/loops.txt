@@ -1,0 +1,76 @@
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+tapkey 14
+wait 1000
+tapkey 7
+wait 30
+expect looping 1
+expect loop_x8 32
+wait 5000
+expect in_loop 1
+expect phase >-215
+expect audio_err >-6
+expect audio_err <6
+tapkey 8
+expect loop_x8 16
+tapkey 8
+tapkey 8
+tapkey 8
+expect loop_x8 2
+wait 1000
+shot smallloop.png
+expect in_loop 1
+expect audio_err >-8
+expect audio_err <8
+turn ALGO 3
+expect loop_x8 16
+tapkey 10
+expect loop_x8 32
+tapkey 5
+wait 30
+expect looping 0
+expect has_loop 1
+wait 3000
+tapkey 5
+wait 50
+expect looping 1
+expect in_loop 1
+# roll inside a loop: the loop again after it
+key 17 down
+wait 700
+expect roll 4
+expect loop_x8 2
+shot roll.png
+key 17 up
+wait 20
+expect roll 0
+expect looping 1
+expect loop_x8 32
+expect in_loop 1
+# a beat jump takes the loop along
+tapkey 11
+wait 20
+expect loop_x8 32
+expect in_loop 1
+tapkey 5
+# manual loop
+wait 200
+tapkey 1
+wait 1700
+tapkey 3
+wait 50
+expect looping 1
+expect loop_x8 32
+tapkey 5
+turn K2 1
+expect jump 8

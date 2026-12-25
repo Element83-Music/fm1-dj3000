@@ -1,0 +1,115 @@
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+# loads on the first beat; eight hot cues; CUE like a CDJ
+expect position 290
+expect cue 290
+expect hot_set 255
+expect cues 5
+tapkey 0
+wait 30
+expect playing 0
+key 0 down
+wait 500
+expect cue_playing 1
+expect position >700
+key 0 up
+wait 30
+expect playing 0
+expect position 290
+# cue held + play: plays on
+key 0 down
+wait 300
+tapkey 2
+key 0 up
+wait 300
+expect playing 1
+expect cue_playing 0
+# cue while playing: back, stopped
+tapkey 0
+wait 30
+expect playing 0
+expect position 290
+# paused elsewhere: CUE sets the point there (quantized), no sound
+turn K3 4
+wait 100
+expect position >17000
+tapkey 0
+wait 50
+expect playing 0
+expect phase >-2
+expect phase <2
+expect cue >17000
+# quantize off: exactly there
+tapkey 26
+expect quant 0
+tapkey 6
+tapkey 6
+tapkey 6
+tapkey 6
+tapkey 0
+expect phase >30
+expect phase <50
+tapkey 26
+expect quant 1
+# hot cues A..H from pause; H is a loop
+tapkey 14
+wait 200
+expect playing 1
+expect position >27719
+expect position <28200
+tapkey 24
+wait 100
+expect looping 1
+expect loop_start >7100
+expect loop_start <7200
+expect loop_len >1700
+expect loop_len <1730
+wait 2500
+expect in_loop 1
+# a hot cue leaves the loop, in time with the beat
+tapkey 16
+wait 40
+expect looping 0
+expect position >54900
+expect position <55500
+# clear D, then set it here
+press REC
+tapkey 18
+release REC
+wait 30
+expect hot_set 247
+expect cues 5
+tapkey 18
+expect hot_set 255
+# memory cues: call stops there
+tap OCT-
+wait 30
+expect playing 0
+expect position >27700
+expect position <27730
+tap OCT+
+wait 30
+expect position >55100
+expect position <55200
+expect cue >55100
+turn PRESET 25
+tap REC
+wait 30
+expect cues 6
+tap REC
+wait 30
+expect cues 5
+# PLAY button too
+tap PLAY
+wait 50
+expect playing 1

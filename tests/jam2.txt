@@ -1,0 +1,60 @@
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+shot set.png
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+# nobody there: the first to play leads; another follows; the lead is taken, and taken back
+jampeer follow
+wait 1500
+tapkey 2
+wait 3000
+expect jam 1
+expect tempo 0
+expect apart >-60
+expect apart <60
+shot lead.png
+# the leader's nudge is its own: the shared beat does not move
+key 4 down
+wait 800
+key 4 up
+wait 2000
+expect apart <-250
+wait 5000
+expect apart <-250
+turn SELECT 20
+wait 2000
+expect tempo >50
+expect apart <-200
+jampeer take
+wait 1500
+expect jam 3
+tap SEL
+wait 4000
+expect sync 1
+expect apart >-60
+expect apart <60
+press FX
+wait 900
+release FX
+wait 1500
+expect jam 1
+expect sync 0
+expect skips 0
+expect heap_kb >15
+tap GLO
+tap GLO
+wait 700
+shot diag.png

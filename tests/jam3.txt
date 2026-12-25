@@ -1,0 +1,67 @@
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+shot set.png
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+jampeer follow
+jampeer say 0
+wait 1500
+# from the first beat (where a track is loaded)
+tapkey 2
+wait 3000
+expect jam 1
+expect bars >-30
+expect bars <30
+# paused, scrubbed back to the start of the file, PLAY
+tapkey 2
+wait 300
+turn K3 -12
+wait 400
+expect position 0
+tapkey 2
+wait 4000
+expect bars >-30
+expect bars <30
+jampeer say 1
+wait 2000
+expect bars >-30
+expect bars <30
+# the same while the drums play on
+tapkey 2
+wait 300
+turn K3 -12
+wait 400
+expect position 0
+tapkey 2
+wait 4000
+expect bars >-30
+expect bars <30
+# paused and started again under the drums
+tapkey 2
+wait 2300
+tapkey 2
+wait 3000
+expect bars >-30
+expect bars <30
+# a beat jump of one beat while it plays: the shared bar goes with it
+jampeer say 0
+turn K2 -2
+expect jump 1
+tapkey 11
+wait 3000
+expect bars >-30
+expect bars <30
+expect skips 0

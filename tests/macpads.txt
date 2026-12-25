@@ -1,0 +1,57 @@
+wait 2600
+tap GLO
+wait 50
+turn PRESET -1
+tap SAVE
+wait 100
+tap HOME
+usbmac tests/out/stick.img tests/out/stick
+wait 4000
+expect lib 2
+tap HOME
+wait 200
+turn SELECT 1
+tap SAVE
+wait 1500
+tap SAVE
+wait 9000
+expect pads 9
+tapkey 2
+wait 3000
+tapkey 14
+wait 2500
+tapkey 16
+wait 2100
+tapkey 18
+wait 2300
+tapkey 12
+wait 1700
+tapkey 19
+wait 2900
+expect skips 0
+key 15 down
+wait 800
+key 15 up
+wait 1500
+key 22 down
+wait 1300
+key 22 up
+wait 2000
+expect skips 0
+tap LFO
+wait 3000
+key 14 down
+wait 900
+key 14 up
+wait 3000
+expect skips 0
+tap LFO
+wait 4000
+tapkey 11
+wait 3000
+expect skips 0
+tapkey 9
+wait 3000
+expect skips 0
+expect audio_err >-6
+expect audio_err <6

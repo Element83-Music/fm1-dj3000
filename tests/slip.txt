@@ -1,0 +1,66 @@
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+tapkey 14
+wait 1000
+tap LFO
+expect slip 1
+tapkey 7
+wait 4000
+expect slipping 1
+expect in_loop 1
+shot slip.png
+tapkey 7
+wait 20
+expect slipping 0
+expect looping 0
+expect position >32600
+expect position <33150
+# slip hot cue: back when let go
+key 12 down
+wait 1000
+expect position <1800
+expect slipping 1
+key 12 up
+wait 20
+expect slipping 0
+expect position >33700
+expect position <34200
+# slip pause
+tapkey 2
+wait 1000
+expect playing 0
+expect slipping 1
+tapkey 2
+wait 20
+expect playing 1
+expect position >34700
+expect position <35400
+# a roll in a slip loop: back in the loop, then out to the track
+tapkey 7
+wait 1000
+key 17 down
+wait 500
+key 17 up
+wait 20
+expect in_loop 1
+expect loop_x8 32
+expect slipping 1
+tapkey 7
+wait 20
+expect position >36200
+expect position <37100
+tap LFO
+expect slip 0
+tapkey 0
+wait 20
+expect playing 0
