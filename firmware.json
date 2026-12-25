@@ -5,7 +5,7 @@
   "author": "Element-83",
   "license": "MPL-2.0",
   "tagline": "one DJ deck per FM-1, up to six in sync over WiFi",
-  "description": "FM1-DJ3000 turns the M-VAVE FM-1 into one DJ deck for the MP3s of a rekordbox USB stick or your computer: tempo, key lock, cue, hot cues A-H, memory cues, loops, slip, slip rolls, quantize, beat jump, waveforms and playlists. Up to six FM-1s share one beat over their own WiFi. Not affiliated with AlphaTheta, Pioneer DJ or M-VAVE.",
+  "description": "FM1-DJ3000 turns the M-VAVE FM-1 into one DJ deck for the MP3s of a rekordbox USB stick or your computer: tempo, key lock, cue, hot cues A-H, memory cues, loops, slip, slip rolls, quantize, beat jump, waveforms and playlists. Up to six FM-1s share one beat over their own WiFi. Presented by Element 83, a Bass Music Producer/DJ from the Pacific Northwest USA. Not affiliated with AlphaTheta, Pioneer DJ or M-VAVE.",
   "tags": ["utility", "controller"],
   "install": "https://thefirmwarehub.com/",
   "source": "https://github.com/Element83-music/fm1-dj3000",
