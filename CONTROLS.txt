@@ -35,6 +35,9 @@ JAM: several FM-1s in time, over their own WiFi
   Turning the pitch knob also turns SYNC off.
   With JAM on, play from a USB stick: pads over the computer's cable will gap.
 
+  FADER (from 1.4): an FM-1 with FM1-JamFader sets this deck's volume. Top line: its number and volume, 2:100%.
+  Fader gone: the volume stays. Pause and PLAY to have your own volume back.
+
 BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESETS: a page   SEL: sort
           A track loads only while the deck is paused.
 SETTINGS  MUSIC FROM: turn PRESETS to USB STICK or COMPUTER, press SAVE. It is remembered.

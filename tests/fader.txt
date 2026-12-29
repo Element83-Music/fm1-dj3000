@@ -1,0 +1,78 @@
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect audio 4
+tapkey 2
+wait 1500
+expect playing 1
+expect gain 4096
+# a fader there, not in charge yet: nothing changes
+fader on
+wait 500
+expect deck_no 1
+expect gain 4096
+wav steps.wav
+fader 1 2 0
+wait 1000
+expect gain 4096
+shot full.png
+# hard steps
+fader 1 2 15
+wait 60
+expect gain 2896
+wait 940
+fader 1 2 30
+wait 60
+expect gain 0
+wait 940
+shot silent.png
+expect playing 1
+fader 1 2 10
+wait 60
+expect gain >3500
+expect gain <3600
+wait 940
+# not on the fader: silent; then on the right
+fader 2 3 0
+wait 60
+expect gain 0
+fader 2 1 30
+wait 60
+expect gain 4096
+wait 500
+wavstop
+# started again (not in charge): kept
+fader 2 1 0
+wait 100
+expect gain 0
+fader on
+wait 1000
+expect gain 0
+# gone: kept, until PLAY
+fader out
+wait 4000
+expect gain 0
+shot lost.png
+tapkey 2
+wait 300
+expect gain 0
+tapkey 2
+wait 300
+expect gain 4096
+# back
+fader 2 1 0
+wait 100
+expect gain 0
+expect skips <4

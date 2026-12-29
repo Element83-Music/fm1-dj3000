@@ -5,8 +5,10 @@
  *   meanwhile stays: where the track is left is where it is held. SYNC again: let go, the tempo and the place kept.
  *   The leader: its tempo is everybody's; its nudges are its own. */
 #include "fm1jam.c"
+#include "fm1fade.c"
 enum { JM_OFF, JM_HOST, JM_JOIN };
 static jam_t jam;
+static fade_rx_t fade;                   /* FM1-JamFader: another FM-1 sets our volume (fm1fade.h) */
 static uint8_t jam_on;                   /* the radio's mode since the start (set.jam: the next start's) */
 static uint32_t jam_mem;                 /* DIAG: the heap's largest piece before the radio */
 #ifdef PLAT_HOST
@@ -32,7 +34,11 @@ static uint32_t jam_us(void)             /* microseconds, 32 bits round (the pla
     return us;
 }
 int jam_net_out(uint8_t *b) { return jam_step(&jam, jam_us(), b) != 0; }
-void jam_net_in(const uint8_t *b, uint32_t n) { jam_recv(&jam, b, n, jam_us()); }
+void jam_net_in(const uint8_t *b, uint32_t n)
+{
+    if (!fade_recv(&fade, b, n, plat_ms()))
+        jam_recv(&jam, b, n, jam_us());
+}
 
 static uint32_t jam_id(void)
 {
@@ -51,6 +57,7 @@ static void jam_begin(void)              /* at the start, after the sound's memo
     int i;
     jam_on = set.jam;
     jam_init(&jam, id, JAM_DECK, "DECK", jam_us());
+    fade_listen(&fade, id);
     if (!jam_on)
         return;
 #ifdef PLAT_HOST
@@ -225,6 +232,11 @@ static void jam_play_starts(void)        /* PLAY pressed (the track not running 
 {
     if (!jam_on)
         return;
+    if (fade.from && !fade_heard(&fade, plat_ms())) {   /* the fader is gone: ours again, or we might stay silent */
+        if (fade.gain < FADE_FULL)
+            app_say("NO FADER", "OWN VOLUME AGAIN");
+        fade_free(&fade);
+    }
     if (!jam_running(&jam))
         jam_take_lead(&jam);             /* (the first to play leads) */
     if (jam_leads()) {
@@ -280,7 +292,7 @@ static double sync_bend(void)            /* each frame: the small correction tha
 
 static void jam_frame(void)
 {
-    static uint32_t look, last_line;
+    static uint32_t look, last_line, fade_was;
     int st = plat_wifi_state();
     if (!jam_on)
         return;
@@ -309,6 +321,16 @@ static void jam_frame(void)
             ;
     }
     jam_say(&jam, D->playing, D->track.title);
+    {
+        uint32_t f = fade.from ? 1u + (uint32_t)fade_heard(&fade, plat_ms()) : 0;
+        if (f != fade_was) {
+            if (f == 2)
+                app_say("FADER", "FOUND");
+            else if (f == 1)
+                app_say("FADER LOST", "VOLUME KEPT");
+            fade_was = f;
+        }
+    }
     if (jam_leads() && D->playing && !D->cue_playing) {   /* the leader's tempo: the pitch knob's, not the nudges */
         uint32_t m = (uint32_t)(base_bpm() * 1000 + 0.5);
         if (m != jam.line.mbpm)

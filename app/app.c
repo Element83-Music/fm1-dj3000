@@ -1736,7 +1736,12 @@ static void draw_header(void)
         int deck_jam = jam_on && ui.page == PG_DECK;
         int32_t x = cv_text(6, 3, &FONT_B, deck_jam ? jam_word() : APP_NAME,
                             !deck_jam ? C_BLUE : jam_leads() ? C_ORANGE : sy.on ? C_GREEN : C_GRAY);
-        if (deck_jam && jam.npeers) {
+        if (deck_jam && fade.from) {     /* on a fader: our number there and our volume */
+            char n[16];
+            uint32_t pc = (fade.gain * 100u + FADE_FULL / 2u) / FADE_FULL;
+            sput(put_int(sput(fade.no ? put_int(n, fade.no) : sput(n, "-"), ":"), (int32_t)pc), "%");
+            cv_text(x + 6, 4, &FONT_XS, n, !fade_heard(&fade, plat_ms()) || !pc ? C_RED : C_HI);
+        } else if (deck_jam && jam.npeers) {
             char n[8];
             put_int(sput(n, "+"), jam.npeers);
             cv_text(x + 6, 4, &FONT_XS, n, C_HI);
@@ -2296,15 +2301,25 @@ static void lights(void)
 }
 
 /* ------------------------------------------------------------------ the output --- */
+static int32_t fade_now = FADE_FULL;     /* the fader's volume as heard: a hard step takes 5 ms, or it would click */
+#define FADE_STEP 19
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 {
     const int32_t top = (1 << 22) - 1;
     uint32_t i;
+    int32_t to = fade.id ? fade.gain : (int32_t)FADE_FULL;
     for (i = 0; i < 2u * n; i++)
         lr[i] = 0;
     au_render(lr, n, master_q12);
     for (i = 0; i < 2u * n; i++)
         lr[i] = lr[i] > top ? top : lr[i] < -top ? -top : lr[i];
+    if (to == (int32_t)FADE_FULL && fade_now == to)
+        return;                          /* (no fader: the sound untouched) */
+    for (i = 0; i < n; i++) {
+        fade_now += to - fade_now > FADE_STEP ? FADE_STEP : to - fade_now < -FADE_STEP ? -FADE_STEP : to - fade_now;
+        lr[2 * i] = ((lr[2 * i] >> 4) * fade_now) >> 8;
+        lr[2 * i + 1] = ((lr[2 * i + 1] >> 4) * fade_now) >> 8;
+    }
 }
 void app_yield(void) { au_yield(); }
 void app_panic(void) {}
@@ -2545,6 +2560,8 @@ static int mac_send(const uint8_t *f, uint32_t n)
 /* "jampeer lead BPM1000 [PHASE_MS]": another unit, leading; "jampeer follow"; "jampeer lead_take"; "jampeer tempo B"; "jampeer out" */
 static jam_t jp;
 static int jp_on;
+static fade_tx_t fp;                     /* "fader on", "fader LEFT RIGHT POS" (us: 1), "fader out" */
+static int fp_on;
 static uint32_t jp_us(void) { return plat_ms() * 1000u + 123456789u; }
 static void jam_sim(void)
 {
@@ -2566,6 +2583,9 @@ static void jam_sim(void)
     while (jam_net_out(b))
         if (nq < 64 && jp_on)
             q[nq].due = plat_ms() + 2u + (uint32_t)rand() % 9u, q[nq].to = 1, memcpy(q[nq++].b, b, JAM_LEN);
+    while (fp_on && fade_send(&fp, plat_ms(), b))
+        if (nq < 64)
+            q[nq].due = plat_ms() + 2u + (uint32_t)rand() % 9u, q[nq].to = 0, memcpy(q[nq++].b, b, JAM_LEN);
     while (jp_on && jam_step(&jp, jp_us(), b))
         if (nq < 64)
             q[nq].due = plat_ms() + 2u + (uint32_t)rand() % 9u, q[nq].to = 0, memcpy(q[nq++].b, b, JAM_LEN);
@@ -2605,6 +2625,17 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
             if (!strcmp(a, "lead"))
                 jam_take_lead(&jp), jam_lead_timeline(&jp, jp_us(), 0, (uint32_t)atoi(b));
         }
+        return 1;
+    }
+    if (!strcmp(cmd, "fader")) {
+        jam_sim_up = 1;
+        fp_on = strcmp(a, "out") != 0;
+        fp.id = 0xF0001234u, fp.deck[0] = jam.id, fp.deck[1] = 77u;
+        if (!strcmp(a, "on"))
+            fp.on = 0;
+        else if (fp_on)
+            fp.on = 1, fp.left = (uint8_t)atoi(a), fp.right = (uint8_t)atoi(b), fp.pos = (uint8_t)atoi(c);
+        fade_changed(&fp);
         return 1;
     }
     if (!strcmp(cmd, "usbmac")) {
@@ -2678,6 +2709,8 @@ int app_expect(const char *what, int *got)
         deck_bar(&b);
         *got = (int)(((int32_t)((uint32_t)b - jam_beat(&jp, jp_us())) << 14 >> 14) / 65536.0 * 60000000.0 / jp.line.mbpm);
     }
+    else if (!strcmp(what, "gain")) *got = fade_now;
+    else if (!strcmp(what, "deck_no")) *got = fade.no;
     else if (!strcmp(what, "slip")) *got = ui.slip;
     else if (!strcmp(what, "slipping")) *got = slipping;
     else if (!strcmp(what, "quant")) *got = set.quant;
