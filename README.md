@@ -25,7 +25,8 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 
 ## What has been tested
 
-- **On real FM-1s:** playing from a USB stick (on two units), playing from a Mac, and two FM-1s in sync.
+- **On real FM-1s:** playing from USB sticks exported from rekordbox, on two units: playlists, tracks, cue points and hot
+  cues all load and work. Also playing from a Mac, and two FM-1s in sync.
 - **Only in the simulator:** more than two FM-1s in a jam. If you try it, please say how it went.
 
 ## Playing
