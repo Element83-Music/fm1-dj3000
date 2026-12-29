@@ -25,9 +25,8 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 
 ## What has been tested
 
-- **On real FM-1s:** playing from a Mac, and two FM-1s in sync.
-- **Only in the simulator:** playing from a USB stick, and more than two FM-1s in a jam. If you try either, please say how it
-  went.
+- **On real FM-1s:** playing from a USB stick (on two units), playing from a Mac, and two FM-1s in sync.
+- **Only in the simulator:** more than two FM-1s in a jam. If you try it, please say how it went.
 
 ## Playing
 
@@ -36,7 +35,7 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 To begin:
 
 1. **From a USB stick:** export tracks to it from rekordbox (FAT32 or exFAT). The FM-1 gives the stick no power, so use
-   a powered OTG Y-cable or a powered hub. Not tested on a real FM-1 yet. HOME opens the tracks, SELECT picks, SAVE loads, G plays.
+   a powered OTG Y-cable or a powered hub. HOME opens the tracks, SELECT picks, SAVE loads, G plays.
 2. **From a Mac:** press GLO, turn PRESETS on MUSIC FROM to COMPUTER and press SAVE. Then on the Mac:
    `pip3 install mido python-rtmidi` once, and `python3 tools/fm1_drive.py --kbps 128 /Volumes/YOUR_STICK`
    (any folder with a rekordbox export in it; `--kbps` needs ffmpeg). For several FM-1s on one Mac:
@@ -48,7 +47,8 @@ The host makes an open WiFi network, FM1-JAM-XXXX, with no password. It carries 
 
 ## Known limits
 
-- MP3 only. Hot cues and memory cues set on the FM-1 last until another track is loaded; nothing is written to the stick.
+- MP3 only. A track in another format still loads and its deck runs, but without sound: convert it to MP3 and export it
+  again. Hot cues and memory cues set on the FM-1 last until another track is loaded; nothing is written to the stick.
 - With JAM on, the first hot cue of a track starts with a gap of about 17 ms, and hot cues and rolls gap when the music
   comes over the computer's cable.
 - The computer's cable carries about 32 KB a second: at 160 kb/s and above, jumps make the sound skip.

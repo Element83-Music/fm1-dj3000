@@ -13,7 +13,8 @@ key, to print. [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains what happens inside.
 
 ## Your first track, from a USB stick
 
-> Not tested on a real FM-1 yet, only in the simulator. If the stick does not work for you, play from a Mac.
+> Tested on two real FM-1s. If a track loads and runs but makes no sound, check that it is an MP3: other formats do not
+> play. Convert it, then export it again from rekordbox.
 
 1. Put the stick on the powered cable or hub and plug that into the FM-1.
 2. Press HOME to open the list. It shows ALL TRACKS and your playlists.
