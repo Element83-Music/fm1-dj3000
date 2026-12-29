@@ -5,7 +5,7 @@ key, to print. [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains what happens inside.
 
 ## What you need
 
-- An M-VAVE FM-1 with FM1-DJ3000 on it. For a jam, two to six of them (tested on real units with two).
+- An M-VAVE FM-1 with FM1-DJ3000 on it. For a jam, two to six of them (tested on real units with two decks, and with one deck and an ER1 drum machine).
 - Tracks as MP3s, prepared in rekordbox and exported to a USB stick. The export carries the beat grids, cues and
   waveforms. A stick with only MP3 files on it does not work.
 - A powered OTG Y-cable or powered USB hub for the stick, because the FM-1 gives it no power. Or a Mac and a USB cable.

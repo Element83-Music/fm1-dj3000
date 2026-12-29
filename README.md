@@ -26,7 +26,9 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 ## What has been tested
 
 - **On real FM-1s:** playing from USB sticks exported from rekordbox, on two units: playlists, tracks, cue points and hot
-  cues all load and work. Also playing from a Mac, and two FM-1s in sync.
+  cues all load and work. Also playing from a Mac.
+- **Jam on real FM-1s:** two FM1-DJ3000 decks in sync, and one FM1-DJ3000 deck in sync with an FM-1 running the ER1 drum
+  machine firmware.
 
 ## Playing
 
