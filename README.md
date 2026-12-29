@@ -45,7 +45,7 @@ To begin:
 3. **Jam:** press GLO and set JAM to HOST on one FM-1 and JOIN on the others, SAVE on each. The first to press PLAY
    leads. SEL puts a deck in sync, SEL again lets it go.
 4. **Crossfader (1.4 beta, not in 1.3):** another FM-1 with FM1-JamFader can set the volume of each deck in the jam. The
-   top line then shows the deck's number and volume, such as 2:100%. Tried in the simulator only.
+   top line then shows the deck's number and volume, such as 2:100%. Tested on real FM-1s with one deck.
 
 The host makes an open WiFi network, FM1-JAM-XXXX, with no password. It carries only the shared beat, no music.
 
