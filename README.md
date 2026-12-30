@@ -14,7 +14,9 @@ Presented by Element 83, a Bass Music Producer/DJ from the Pacific Northwest USA
 
 ![The menu at power-on](docs/menu.png) ![The deck, in sync](docs/card.png) ![The tracks](docs/tracks.png) ![The settings](docs/settings.png)
 
-![Every button, knob and key: the control map](docs/control-map.png)
+![DJ DECK, every button, knob and key: the control map](docs/control-map.png)
+
+![JAM FADER, every button, knob and key: the control map](docs/control-map-fader.png)
 
 The deck plays the MP3s of a rekordbox USB stick, or of a folder on your computer over the USB cable: tempo of +/-10 % with
 key lock, cue, hot cues A to H, memory cues, loops, slip, slip rolls, beat jump, quantize, scrolling waveforms and

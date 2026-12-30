@@ -17,6 +17,8 @@ A menu asks what this FM-1 is: **DJ DECK**, or **JAM FADER**, a wireless crossfa
 SAVE starts it; the last one used is lit. To change, switch the FM-1 off and on. The rest of this guide is about the deck. For
 the fader, see [FM1-JamFader](https://github.com/Element83-Music/fm1-jamfader): it is the same one, with the same controls.
 
+![JAM FADER: every button, knob and key](control-map-fader.png)
+
 ## Your first track, from a USB stick
 
 > Tested on two real FM-1s. If a track loads and runs but makes no sound, check that it is an MP3: other formats do not
