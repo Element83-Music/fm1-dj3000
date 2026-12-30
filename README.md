@@ -4,6 +4,8 @@ One DJ deck per M-VAVE FM-1, and up to six FM-1s in time with each other over th
 
 Presented by Element 83, a Bass Music Producer/DJ from the Pacific Northwest USA.
 
+![Every button, knob and key: the control map](docs/control-map.png)
+
 ![The deck, in sync](docs/card.png) ![The tracks](docs/tracks.png) ![The settings](docs/settings.png)
 
 It plays the MP3s of a rekordbox USB stick, or of a folder on your computer over the USB cable: tempo of +/-10 % with

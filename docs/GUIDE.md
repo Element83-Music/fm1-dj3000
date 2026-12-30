@@ -40,6 +40,8 @@ be 128 kb/s already. Ctrl-C stops either one. To go back to a stick, set MUSIC F
 
 ## The deck
 
+![Every button, knob and key](control-map.png)
+
 ![The deck](card.png)
 
 - **Top line:** the jam's state, and four boxes that count the bar.
