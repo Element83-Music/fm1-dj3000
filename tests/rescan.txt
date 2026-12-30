@@ -1,0 +1,59 @@
+# the USB stick looked for again: SEL on BROWSE with no library, the row in SETTINGS
+wait 2600
+tap HOME
+wait 100
+shot nostick.png
+tap SEL
+wait 100
+shot looking.png
+expect lib 0
+usbdisk tests/out/stick.img
+wait 400
+expect rows 4
+# in the folders SEL does nothing to the library
+tap SEL
+wait 200
+expect rows 4
+turn SELECT 1
+tap SAVE
+wait 300
+tap SAVE
+wait 1500
+expect loaded 1
+expect audio 4
+# playing: not then
+tapkey 2
+wait 500
+tap GLO
+turn SELECT 5
+wait 50
+shot row.png
+tap SAVE
+wait 300
+expect playing 1
+expect tracks 4
+wait 1000
+expect skips 0
+# paused: read again, and a track loads after it
+tapkey 2
+wait 200
+expect playing 0
+turn PRESET 1
+tap SAVE
+wait 500
+shot after.png
+tap HOME
+tap HOME
+wait 200
+expect in_tracks 0
+expect rows 4
+turn SELECT 1
+tap SAVE
+wait 300
+tap SAVE
+wait 1500
+expect audio 4
+# another stick (none) in its place
+usbdisk out
+wait 500
+expect lib 0

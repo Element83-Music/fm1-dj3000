@@ -1394,6 +1394,26 @@ static void usb_drives(int on)
     lib_close();
     app_say("MUSIC FROM", on ? "USB STICK" : "COMPUTER");
 }
+/* the USB stick looked for again, as after a restart (BROWSE: SEL while there is no library; SETTINGS: its row) */
+static uint8_t scan_said;                /* asked for: the port's "device lost" that follows is ours */
+static void usb_scan(void)
+{
+    if (!set.drives) {
+        app_say("RESCAN", "MUSIC IS FROM COMPUTER");
+        return;
+    }
+    if (D->playing) {
+        app_say("RESCAN", "PAUSE FIRST");
+        return;
+    }
+    lib_close();
+    scan_said = 1;
+#ifndef PLAT_HOST
+    usb_rescan();
+#endif
+    app_say("RESCAN", "LOOKING FOR THE STICK");
+    ui.full = 1;
+}
 static int8_t jam_pick = -1;            /* JAM turned, not yet applied (SAVE) */
 static int8_t src_pick = -1;             /* MUSIC FROM turned, not yet applied (SAVE) */
 static void source_apply(void)
@@ -1432,7 +1452,7 @@ static void page(int p)
     ui.page = p;
     ui.full = ui.redraw = 1;
 }
-enum { SR_SOURCE, SR_JAM, SR_JUMP, SR_TIME, SR_ZOOM, SET_ROWS };
+enum { SR_SOURCE, SR_JAM, SR_JUMP, SR_TIME, SR_ZOOM, SR_SCAN, SET_ROWS };
 static void set_change(int row, int32_t e)
 {
     e = e > 0 ? 1 : -1;
@@ -1452,6 +1472,8 @@ static void set_change(int row, int32_t e)
         set.jump = (uint8_t)clamp(set.jump + e, 0, (int32_t)sizeof JUMPS - 1);
     else if (row == SR_TIME)
         set.remain = e > 0;
+    else if (row == SR_SCAN)
+        return;                          /* (SAVE does it) */
     else
         set.zoom = (uint8_t)clamp(set.zoom + e, 0, 2);
     set_later();
@@ -1658,8 +1680,11 @@ static void input(void)
             sync_key();
         break;
     case PG_BROWSE:
-        if (lib.state != LIB_READY)
+        if (lib.state != LIB_READY) {
+            if (down >> B_SEL & 1u && set.drives)
+                usb_scan();
             break;
+        }
         if ((sel || pre) && lib_rows())  /* PRESET: a screenful */
             lib.pick = clamp(lib.pick + sel + pre * (VIS - 1), 0, (int32_t)lib_rows() - 1);
         if (down >> B_OCTDN & 1u)
@@ -1688,6 +1713,8 @@ static void input(void)
         if (down >> B_SAVE & 1u) {
             if (jam_pick >= 0)
                 jam_apply();
+            else if (src_pick < 0 && ui.set_row == SR_SCAN)
+                usb_scan();
             else
                 source_apply();
         }
@@ -2058,7 +2085,7 @@ static void draw_browse(void)
         cv_text(6, 16, &FONT_XS, drive_diag()[0] ? drive_diag() : "DRIVE: -", C_HI);
         cv_text(6, 32, &FONT_XS, usbh_why(u), C_GRAY);
         cv_blit(0, 46);
-        footer("GLO: STICK OR COMPUTER   HOME: DECK");
+        footer(set.drives ? "SEL: RESCAN   GLO: SETTINGS   HOME: DECK" : "GLO: STICK OR COMPUTER   HOME: DECK");
         return;
     }
     top = lib.pick > VIS / 2 ? (uint32_t)lib.pick - VIS / 2 : 0;
@@ -2119,7 +2146,7 @@ static void draw_browse(void)
 }
 static void draw_set(void)
 {
-    static const char *const NAME[SET_ROWS] = {"MUSIC FROM", "JAM", "BEAT JUMP", "TIME SHOWN", "WAVEFORM"};
+    static const char *const NAME[SET_ROWS] = {"MUSIC FROM", "JAM", "BEAT JUMP", "TIME SHOWN", "WAVEFORM", "USB STICK"};
     static const char *const ZN[] = {"CLOSE", "NORMAL", "WIDE"};
     char t[32];
     int r;
@@ -2135,6 +2162,8 @@ static void draw_set(void)
             sput(sput(t, JN[jam_pick >= 0 ? jam_pick : set.jam]), jam_pick >= 0 ? ": PRESS SAVE" : "");
         } else if (r == SR_JUMP)
             sput(put_int(t, JUMPS[set.jump]), JUMPS[set.jump] == 1 ? " BEAT" : " BEATS");
+        else if (r == SR_SCAN)
+            sput(t, set.drives ? "RESCAN: PRESS SAVE" : "-");
         else
             sput(t, r == SR_TIME ? (set.remain ? "LEFT" : "PLAYED") : ZN[set.zoom]);
         text_right(230, 4, &FONT_XS, t, lit ? C_HI : C_AMB);
@@ -2144,7 +2173,7 @@ static void draw_set(void)
     cv_text(10, 0, &FONT_XS, "SELECT: ROW    PRESET: CHANGE", C_GRAY);
     cv_text(10, 16, &FONT_XS, "FROM DJ-FM 1500 BY F. OUTON, MPL-2.0", C_DIM);
     cv_text(10, 32, &FONT_XS, "NOT AFFILIATED WITH PIONEER DJ", C_DIM);
-    cv_blit(0, 158);
+    cv_blit(0, 171);
     footer("GLO: DIAGNOSTICS   HOME: DECK");
 }
 /* the heap's largest free block (a few mallocs, each given back): what a buffer more could take */
@@ -2384,9 +2413,13 @@ static int usbh_last = -1;             /* the USB host's last change (plat_usb_h
 static const char *usbh_text(void)
 {
     static const char *const M[] = {"", "HOST ON", "HOST OFF", "DEVICE TAKEN", "NOTHING USABLE", "LOW SPEED: NO",
-                                    "DEVICE LOST"};
+                                    "DEVICE LOST", "LOOKING AGAIN"};
     int st = plat_usb_host_state();
-    if (usbh_last > 0 && usbh_last < 7)
+#ifndef PLAT_HOST
+    if (set.drives && usb_trouble())     /* (plugged in, not answering) */
+        return usb_trouble() == 1 ? "NO ANSWER, TRYING AGAIN" : "NO ANSWER. SEL: RESCAN";
+#endif
+    if (usbh_last > 0 && usbh_last < 8)
         return M[usbh_last];
     return st == USBH_OFF ? "PORT: COMPUTER" : st == USBH_LOOKING ? "LOOKING" : "CONNECTED";
 }
@@ -2394,8 +2427,13 @@ static const char *usbh_text(void)
 static void drive_frame(void)
 {
     int st, m = plat_usb_host_msg();
+    if (scan_said) {
+        scan_said = 0;
+        usbh_last = 7;
+        ui.redraw = 1;
+    }
     if (m != USBH_MSG_NONE) {
-        usbh_last = m;
+        usbh_last = m == USBH_MSG_LOST && usbh_last == 7 ? 7 : m;   /* (the port started again by hand) */
         ui.redraw = 1;
     }
     st = drive_poll();
@@ -2441,7 +2479,7 @@ void app_frame(void)
     input();
     dg_where = WH_ELSE;
 #ifndef PLAT_HOST
-    usbdev_frame();
+    usbdev_frame(D->playing);
     if (ud.news) {
         char t[64];
         ud.news = 0;

@@ -121,6 +121,7 @@ SELECT picks a row, PRESETS changes it.
 | BEAT JUMP | 1 to 64 beats |
 | TIME SHOWN | LEFT or PLAYED |
 | WAVEFORM | CLOSE, NORMAL or WIDE |
+| USB STICK | Press SAVE to read the stick again. Pause first, and load your track again after it |
 
 GLO again shows the diagnostics, for finding out why something stutters.
 
@@ -129,6 +130,8 @@ GLO again shows the diagnostics, for finding out why something stutters.
 | You see or hear | Try |
 |---|---|
 | PLUG IN A USB STICK, with one plugged in | The stick needs power: use a powered Y-cable or hub |
+| NO ANSWER, TRYING AGAIN | The stick is slow to start. It is asked again up to five times, about 3 seconds apart |
+| NO ANSWER. SEL: RESCAN | Check its power, then press SEL to look again. If that does not help, unplug the stick from its power too |
 | NO REKORDBOX EXPORT | Export to the stick from rekordbox. Copying MP3s is not enough |
 | NO FAT / EXFAT | Format the stick as FAT32 or exFAT, then export again |
 | WAITING FOR THE COMPUTER | Start the player on the Mac, or set MUSIC FROM to USB STICK |

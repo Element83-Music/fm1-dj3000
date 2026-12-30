@@ -40,7 +40,9 @@ JAM: several FM-1s in time, over their own WiFi
 
 BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESETS: a page   SEL: sort
           A track loads only while the deck is paused.
+          No stick found: SEL looks for it again (from 1.5).
 SETTINGS  MUSIC FROM: turn PRESETS to USB STICK or COMPUTER, press SAVE. It is remembered.
+          USB STICK (from 1.5): press SAVE to read the stick again. Pause first, then load the track again.
 ==========================================
 GOOD TO KNOW
   MP3 only. Cues you set on the FM-1 last until you load another track.

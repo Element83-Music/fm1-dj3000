@@ -17,6 +17,7 @@ static struct {
     uint32_t tag, blocks, bsize, fails, stalls;
     uint8_t phase;
     uint32_t t_ms;
+    uint8_t cfg_fail;                    /* a drive that did not take its configuration: worth another try */
     uint32_t offers;                     /* devices offered by the BSP's enumeration (not MIDI) */
     char diag[28];                       /* the last step, for the screen (BROWSE) */
 } msc;
@@ -383,6 +384,7 @@ void app_usb_begin(void)
     uad.found = 0;
     msc.dev = 0;
     msc.ready = 0;
+    msc.cfg_fail = 0;
     mcand_n = 0;
 }
 
@@ -446,6 +448,7 @@ int app_usb_other(uint8_t addr, uint8_t mps, const uint8_t *d, uint32_t len)
     }
     if (uh_ctl(addr, 0x00, 9, cfg, 0, 0, 0, mps) < 0) {   /* SET_CONFIGURATION */
         msc_diag("SET CONFIG FAILED", -1);
+        msc.cfg_fail = 1;
         return 0;
     }
     ud_add(addr, UD_DRIVE);
@@ -709,8 +712,10 @@ static int msc_start(void)
     }
     if (r) {
         msc_diag("NOT READY YET", msc.tries);
-        if (msc_cmd(sense, 6, b, 18) == 0 && (b[2] & 15u) == 2u && b[12] == 0x3Au) {   /* (a unit attention: the
-                                          * medium changed; it clears) NOT READY, MEDIUM NOT PRESENT: an empty reader */
+        if (msc_cmd(sense, 6, b, 18) == 0 && (b[2] & 15u) == 2u && b[12] == 0x3Au && msc.tries >= 20u) {
+                                         /* (a unit attention: the medium changed; it clears) NOT READY, MEDIUM NOT
+                                          * PRESENT: an empty reader, or a stick still starting up, which may say the
+                                          * same at first: so only after about 2 s of it */
             msc_next("EMPTY CARD READER");
             return -1;
         }
@@ -844,9 +849,81 @@ static void ud_hub_poll(void)
         (void)uh_hub_port_probe(p, (uint32_t)(b[0] | b[1] << 8), &m);
 }
 
-/* main loop, every frame (app.c): the controller's packets, the hub's ports */
-static void usbdev_frame(void)
+/* ---------------------------------------------------------------- looked for again --- */
+/* A device that does not answer the enumeration's few tries is left alone by the BSP until the line goes idle
+ * (uh.tried). A stick slow to start, or a hub that missed one answer, then stayed "nothing usable" until it was
+ * unplugged or the FM-1 restarted. So: asked again by itself a few times, and by hand as often as wanted. */
+#define USB_AGAIN 5u                     /* tries by itself for one plugging in */
+#define USB_AGAIN_MS 3000u
+static struct {
+    uint8_t n, idle;
+    uint32_t idle_ms, fail_ms;
+} uw;
+
+/* the port's host started again, as at power-on: every device forgotten, the bus reset, all of it enumerated */
+static void usb_look_again(void)
 {
+    if (!uh.on)
+        return;                          /* (just switched on: it is about to look anyway) */
+    uh.run = 0;
+    uh.other = 0;                        /* (nobody uses the bus until then) */
+    app_usb_begin();
+    uh.tried = 0;
+    uh.fault = 1;                        /* the BSP's task, this same pass of the main loop */
+    uw.fail_ms = 0;
+}
+static void usb_rescan(void)             /* by hand: the tries by itself counted from nothing too */
+{
+    uw.n = 0;
+    msc_diag("", -1);
+    usb_look_again();
+}
+
+/* something is plugged in and could not be read, and another try may help */
+static int usb_failed(void)
+{
+    return uh.on && uh.tried && !uh.other && !uh.run && !uw.idle && uh.why != UH_WHY_PORT_EMPTY &&
+           uh.why != UH_WHY_PORT_LOW && uh.why != UH_WHY_DEEP && (uh.why != UH_WHY_NOT_TAKEN || msc.cfg_fail);
+}
+/* for the screen: 0 no such trouble, 1 to be tried again by itself, 2 left alone now */
+static int usb_trouble(void) { return !usb_failed() ? 0 : uw.n < USB_AGAIN ? 1 : 2; }
+
+/* main loop, every frame. busy: a track plays (a try holds the main loop for a second or more) */
+static void usb_watch(int busy)
+{
+    if (!uh.on) {
+        uw.n = uw.idle = 0;
+        uw.idle_ms = uw.fail_ms = 0;
+        return;
+    }
+    if (fm1_usb_line())
+        uw.idle_ms = 0, uw.idle = 0;
+    else if (!uw.idle_ms)
+        uw.idle_ms = fm1_ms ? fm1_ms : 1u;
+    else if (fm1_ms - uw.idle_ms >= 100u && !uw.idle) {   /* unplugged */
+        uw.idle = 1;
+        uw.n = 0;
+        if (uh.other && !msc.dev)        /* taken, then passed over (an empty reader): nobody else would notice, and */
+            usb_look_again();            /* the next stick would not be looked at */
+    }
+    if (msc.ready)
+        uw.n = 0;
+    if (!usb_failed()) {
+        uw.fail_ms = 0;
+        return;
+    }
+    if (!uw.fail_ms)
+        uw.fail_ms = fm1_ms ? fm1_ms : 1u;
+    if (!busy && uw.n < USB_AGAIN && fm1_ms - uw.fail_ms >= USB_AGAIN_MS) {
+        uw.n++;
+        usb_look_again();
+    }
+}
+
+/* main loop, every frame (app.c): the controller's packets, the hub's ports */
+static void usbdev_frame(int busy)
+{
+    usb_watch(busy);
     if (!uh.other) {
         hm.armed = 0;
         return;

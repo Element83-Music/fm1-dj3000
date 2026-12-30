@@ -9,7 +9,10 @@ CC="$PWD/tests/out/hostcc" ./build.sh --host > tests/out/build.log 2>&1 || { tai
 [ -f tests/out/stick.img ] || python3 tests/make_test_drive.py > tests/out/drive.log 2>&1 || { tail -5 tests/out/drive.log; exit 1; }
 gcc -std=gnu99 -w -Iapp tests/fm1jam_test.c -lm -o tests/out/fm1jam_test && tests/out/fm1jam_test > tests/out/fm1jam.log 2>&1 \
     && echo "ok    fm1jam" || { echo "FAIL  fm1jam (tests/out/fm1jam.log)"; bad=1; }
-[ $# -gt 0 ] || set -- browse cue loops pitch rolls slip mac macpads jam1 jam2 jam3 fader
+gcc -std=gnu11 -w -Ibase/bsp/chip -Ibase/bsp/tests/stub tests/usb_again_test.c -o tests/out/usb_again_test \
+    && tests/out/usb_again_test > tests/out/usb_again.log 2>&1 \
+    && echo "ok    usb_again" || { echo "FAIL  usb_again (tests/out/usb_again.log)"; bad=1; }
+[ $# -gt 0 ] || set -- browse cue loops pitch rolls slip mac macpads jam1 jam2 jam3 fader rescan
 for t; do
     mkdir -p "tests/out/$t"
     { app/build/host/fm1dj3000_host "tests/$t.txt" "tests/out/$t" > "tests/out/$t.log" 2>&1; echo $? > "tests/out/$t.rc"; } &
