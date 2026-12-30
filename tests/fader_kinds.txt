@@ -1,0 +1,22 @@
+# A deck and a drum machine; another fader is no deck
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+deck 1 on
+deck 1 lead
+deck 1 play
+wait 700
+deck 3 other
+wait 1500
+expect n3 0
+expect right 0
+deck 2 drums
+deck 2 play
+wait 1500
+expect n2 2
+expect right 2
+tapkey 26
+wait 60
+expect v2 4096
+expect v1 0

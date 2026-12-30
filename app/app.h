@@ -15,9 +15,10 @@
 #define APP_BIG_FONT FONT_M
 
 
-/* the store: the panel's calibration, the radio's (OBJ_BLE), the networks kept (OBJ_WIFI), our settings */
-enum { OBJ_PANEL, OBJ_BLE, OBJ_WIFI, OBJ_SET, OBJ_NOBJ };
-#define APP_STORE_MAP {0xDC000u, 0xDE000u, 0xDA000u, 0xD8000u}
+/* the store: the panel's calibration, the radio's (OBJ_BLE), the networks kept (OBJ_WIFI), the deck's settings, the
+ * fader's (where FM1-JamFader has them), the mode last chosen */
+enum { OBJ_PANEL, OBJ_BLE, OBJ_WIFI, OBJ_SET, OBJ_FADE, OBJ_MODE, OBJ_NOBJ };
+#define APP_STORE_MAP {0xDC000u, 0xDE000u, 0xDA000u, 0xD8000u, 0xD6000u, 0xD4000u}
 
 /* felucca-bsp's USB host (patches/0001): a device that is not MIDI is offered to us (a USB drive: usbmsc.c), and
  * its waits let WiFi's tasks run (the packets go on while the drive is read) */
@@ -55,5 +56,7 @@ void app_host_ms(void);
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d);
 int app_expect(const char *what, int *got);
 
+#define APP_HOST_REBOOT
+void app_host_reboot(void);
 #define APP_HOST_WAITS                   /* (the simulator: time goes on in the waits for the computer) */
 int app_host_waits(void);

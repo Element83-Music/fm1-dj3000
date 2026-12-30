@@ -1,0 +1,65 @@
+# the menu at every start: the deck or the fader, the last one chosen lit; our own restarts go straight back
+wait 2600
+expect mode 0
+expect menu_pick 1
+shot menu.png
+wait 5000
+expect mode 0
+turn SELECT 1
+wait 50
+expect menu_pick 2
+shot menu2.png
+turn SELECT -1
+wait 50
+expect menu_pick 1
+tap SAVE
+wait 300
+expect mode 1
+shot deck.png
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+expect rows 4
+# a restart by hand: the menu again, the deck lit
+reboot
+wait 2600
+expect mode 0
+expect menu_pick 1
+turn PRESET 1
+tap SAVE
+wait 300
+expect mode 2
+shot fader.png
+reboot
+wait 2600
+expect mode 0
+expect menu_pick 2
+# the fader's HOST / JOIN restarts it: back in the fader, no menu
+tap SAVE
+wait 300
+tap GLO
+wait 50
+turn PRESET 1
+tap SAVE
+wait 2600
+expect mode 2
+# and the next start asks again
+reboot
+wait 2600
+expect mode 0
+expect menu_pick 2
+turn SELECT -1
+tap SAVE
+wait 300
+expect mode 1
+# the deck's JAM restarts it: back in the deck
+tap GLO
+turn SELECT 1
+turn PRESET 2
+tap SAVE
+wait 2600
+expect mode 1
+reboot
+wait 2600
+expect mode 0

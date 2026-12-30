@@ -146,6 +146,21 @@ static void set_load(void)
     }
 }
 
+/* -------------------------------------------------------------------- the mode --- */
+/* chosen at each start (menu_frame): the deck, or the fader (fader.c). Nothing of either is set up before, so the memory
+ * is all the chosen one's. A restart of our own (JAM, MUSIC FROM) goes back into the same mode with no menu */
+enum { MODE_NONE, MODE_DECK, MODE_FADER };
+#define MODE_VER 0x4Du
+typedef struct { uint8_t ver, mode, again, r; } mode_set_t;   /* again: straight into it, once */
+static mode_set_t mset = {MODE_VER, MODE_DECK, 0, 0};
+static volatile uint8_t mode;            /* running (the render looks) */
+static void mode_restart(void)
+{
+    mset.mode = mode, mset.again = 1;
+    plat_store_save(OBJ_MODE, &mset, sizeof mset);
+    plat_restart();
+}
+
 /* ------------------------------------------------------------------- the deck --- */
 static struct { deck_t deck[NDECK]; } dk;
 #define D (&dk.deck[0])
@@ -772,6 +787,13 @@ void app_say(const char *a, const char *b)
     scpy(ui.msg[1], b ? b : "", sizeof ui.msg[1]);
     ui.msg_until = plat_ms() + 1500u;
     ui.redraw = 1;
+    if (mode == MODE_FADER && ann_on()) {   /* (the screen reader, as FM1-JamFader has it) */
+        char t[60];
+        scpy(t, ui.msg[0], sizeof t);
+        scpy(t + strlen(t), " ", 2);
+        scpy(t + strlen(t), ui.msg[1], 28);
+        ann_say(t, 0, ANN_NOW);
+    }
 }
 
 static char *sput(char *d, const char *s)
@@ -1455,7 +1477,7 @@ static void source_apply(void)
 #ifndef PLAT_HOST
     if (!set.drives) {                   /* (back to the computer: by a restart, or its USB-MIDI stays silent) */
         app_say("MUSIC FROM", "COMPUTER: RESTARTING");
-        plat_restart();
+        mode_restart();
     }
 #endif
     usb_drives(set.drives);
@@ -1472,7 +1494,7 @@ static void jam_apply(void)              /* (by a restart: the sound's memory ma
     jam_pick = -1;
     set_save();
     app_say("JAM", "RESTARTING");
-    plat_restart();
+    mode_restart();
 }
 static void page(int p)
 {
@@ -1760,7 +1782,6 @@ static void input(void)
     if (btn || up || keys || ku || k1 || k2 || k3 || algo || sel || pre)
         ui.redraw = 1;
 }
-void app_input_only(void) { input(); }
 /* ------------------------------------------------------------------ the screen --- */
 #define C_RED RGB(232, 76, 60)
 #define C_GREEN RGB(80, 220, 120)
@@ -2372,6 +2393,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     int32_t to = fade.id ? fade.gain : (int32_t)FADE_FULL;
     for (i = 0; i < 2u * n; i++)
         lr[i] = 0;
+    if (mode != MODE_DECK)
+        return;                          /* (the menu, the fader: no sound) */
     au_render(lr, n, master_q12);
     for (i = 0; i < 2u * n; i++)
         lr[i] = lr[i] > top ? top : lr[i] < -top ? -top : lr[i];
@@ -2383,19 +2406,17 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         lr[2 * i + 1] = ((lr[2 * i + 1] >> 4) * fade_now) >> 8;
     }
 }
-void app_yield(void) { au_yield(); }
+void app_yield(void)
+{
+    if (mode == MODE_DECK)
+        au_yield();
+}
 void app_panic(void) {}
 
 /* ------------------------------------------------------------------ the loop --- */
 void app_init(void) {}
-void app_ui_init(void)
+static void deck_ui_init(void)
 {
-    pal[0] = RGB(34, 38, 50);            /* gfx.c's steps: slate greys, amber, cyan */
-    pal[1] = RGB(84, 92, 112);
-    pal[2] = RGB(160, 170, 190);
-    pal[3] = RGB(214, 220, 232);
-    pal[4] = RGB(90, 210, 255);
-    lcd_fill(0, 0, 240, 240, C_BLACK);
     set_load();
     cr_init();
     deck_init(D, 1);
@@ -2409,6 +2430,114 @@ void app_ui_init(void)
     jam_begin();
     page(PG_DECK);
     app_say(APP_NAME, set.jam == JM_HOST ? "JAM: HOST" : set.jam ? "JAM: JOIN" : "READY");
+}
+
+#include "fader.c"
+
+/* ---- the menu: SELECT (or a knob beside it) turns, SAVE starts it */
+#define PG_MENU 20
+static void mode_start(int m)
+{
+    if (mset.mode != m || mset.again) {
+        mset.mode = (uint8_t)m, mset.again = 0;
+        plat_store_save(OBJ_MODE, &mset, sizeof mset);
+    }
+    ui.light_h = 0;
+    lcd_fill(0, 0, 240, 240, C_BLACK);
+    if (m == MODE_FADER) {
+        mode = MODE_FADER;
+        fd_ui_init();
+    } else {
+        deck_ui_init();
+        mode = MODE_DECK;                /* (the sound from here: its memory is there) */
+    }
+}
+static void draw_menu(int pick)
+{
+    static const char *const NAME[2] = {"DJ DECK", "JAM FADER"};
+    static const char *const WHAT[2] = {"PLAY TRACKS FROM A STICK OR COMPUTER", "CROSSFADE THE DECKS OF A JAM"};
+    int k;
+    cv_begin(240, 30, C_BLACK);
+    fd_centre(0, 240, 6, &FONT_B, "CHOOSE A MODE", C_WHITE);
+    cv_blit(0, 16);
+    for (k = 0; k < 2; k++) {
+        int lit = pick == MODE_DECK + k;
+        uint16_t c = k ? C_ORANGE : C_BLUE;
+        cv_begin(240, 48, C_BLACK);
+        cv_rect(12, 0, 216, 48, lit ? c : C_LINE);
+        fd_centre(12, 216, 5, &FONT_M, NAME[k], lit ? C_BLACK : C_GRAY);
+        fd_centre(12, 216, 31, &FONT_XS, WHAT[k], lit ? C_BLACK : C_GRAY);
+        cv_blit(0, (uint32_t)(62 + 62 * k));
+    }
+    cv_begin(240, 20, C_BLACK);
+    fd_centre(0, 240, 3, &FONT_XS, "SELECT: CHOOSE     SAVE: START", C_GRAY);
+    cv_blit(0, 204);
+}
+static void menu_input(void)
+{
+    uint32_t btn = plat_buttons(), down = btn & ~ui.btn;
+    int32_t e = 0, i;
+    for (i = 0; i < NE; i++) {
+        int32_t t = plat_enc((int)i);
+        if (i == EN_SELECT || i == EN_PRESET || i == EN_ALGO)
+            e += t;
+    }
+    ui.btn = btn;
+    ui.keys = plat_keys();
+    if (e) {
+        ui.set_row = e > 0 ? MODE_FADER : MODE_DECK;
+        ui.redraw = 1;
+    }
+    if (down >> B_SAVE & 1u)
+        ui.full = 1;                     /* (started by the next frame, not in here: it takes a while) */
+}
+static void menu_frame(void)
+{
+    midi_drop();
+    menu_input();
+    if (ui.full) {
+        int m = ui.set_row;
+        ui.set_row = 0;
+        mode_start(m);
+        return;
+    }
+    plat_lights(1u << B_SAVE, 0, ((1u << NB) - 1u) & ~(1u << B_SAVE), 0, 1);
+    if (ui.redraw) {
+        ui.redraw = 0;
+        draw_menu(ui.set_row);
+        if (ann_on())
+            ann_say(ui.set_row == MODE_FADER ? "JAM FADER" : "DJ DECK", 0, ANN_NOW);
+    }
+}
+void app_input_only(void)
+{
+    if (mode == MODE_DECK)
+        input();
+    else if (mode == MODE_FADER)
+        fd_input();
+    else
+        menu_input();
+}
+void app_ui_init(void)
+{
+    mode_set_t s;
+    pal[0] = RGB(34, 38, 50);            /* gfx.c's steps: slate greys, amber, cyan */
+    pal[1] = RGB(84, 92, 112);
+    pal[2] = RGB(160, 170, 190);
+    pal[3] = RGB(214, 220, 232);
+    pal[4] = RGB(90, 210, 255);
+    lcd_fill(0, 0, 240, 240, C_BLACK);
+    if (plat_store_load(OBJ_MODE, &s, sizeof s) == (int)sizeof s && s.ver == MODE_VER &&
+        (s.mode == MODE_DECK || s.mode == MODE_FADER))
+        mset = s;
+    if (mode || mset.again) {            /* (the screen again, or our own restart) */
+        mode_start(mode ? mode : mset.mode);
+        return;
+    }
+    ui.page = PG_MENU;
+    ui.set_row = mset.mode;
+    ui.btn = plat_buttons();             /* (a button held since power-on is no press) */
+    ui.full = 0, ui.redraw = 1;
 }
 
 #ifndef PLAT_HOST
@@ -2498,7 +2627,17 @@ static void midi_drop(void)
         ;
 }
 
+static void deck_frame(void);
 void app_frame(void)
+{
+    if (mode == MODE_DECK)
+        deck_frame();
+    else if (mode == MODE_FADER)
+        fd_frame();
+    else
+        menu_frame();
+}
+static void deck_frame(void)
 {
     static uint32_t last_draw, last_frame;
     uint32_t now = plat_ms();
@@ -2661,10 +2800,16 @@ static void jam_sim(void)
         if (nq < 64)
             q[nq].due = plat_ms() + 2u + (uint32_t)rand() % 9u, q[nq].to = 0, memcpy(q[nq++].b, b, JAM_LEN);
 }
+#include "fader_sim.c"
+void app_host_reboot(void) { mode = MODE_NONE; mset.again = 0; mset.mode = MODE_DECK; }
 int app_host_waits(void) { return mac_img != 0; }
 void app_host_ms(void)
 {
     uint32_t i, s;
+    if (mode == MODE_FADER) {
+        fd_host_ms();
+        return;
+    }
     jam_sim();
     if (mac_img && plat_ms() % 1000u == 0) {
         uint8_t h[11] = {0xF0, 0x7D, 0x46, 0x44, 'H'};
@@ -2680,6 +2825,8 @@ void app_host_ms(void)
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
 {
     (void)c, (void)d;
+    if (mode == MODE_FADER)
+        return fd_host_cmd(cmd, a, b, c, d);
     if (!strcmp(cmd, "jampeer")) {
         if (!strcmp(a, "out"))
             jp_on = 0;
@@ -2737,6 +2884,10 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
 int app_expect(const char *what, int *got)
 {
     double t = now_s(), pos = deck_position(D, t);
+    if (!strcmp(what, "mode")) { *got = mode; return 1; }
+    if (!strcmp(what, "menu_pick")) { *got = mode ? 0 : ui.set_row; return 1; }
+    if (mode == MODE_FADER)
+        return fd_expect(what, got);
     if (!strcmp(what, "lib")) *got = lib.state;
     else if (!strcmp(what, "tracks")) *got = (int)lib_count();
     else if (!strcmp(what, "rows")) *got = (int)lib_rows();

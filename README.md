@@ -1,14 +1,22 @@
 # FM1-DJ3000
 
-One DJ deck per M-VAVE FM-1, and up to six FM-1s in time with each other over their own WiFi.
+**Two pieces of gear. One firmware. You choose at power-on.**
+
+Switch your M-VAVE FM-1 on and it asks what you want it to be (from 2.0 beta):
+
+- 🎧 **DJ DECK:** play your rekordbox tracks with hot cues, loops, slip rolls and key lock, in time with up to five other
+  FM-1s over their own WiFi.
+- 🎚️ **JAM FADER:** the white keys become a wireless crossfader for the other decks in the room.
+
+No reinstalling, no computer: switch off and on to swap roles.
 
 Presented by Element 83, a Bass Music Producer/DJ from the Pacific Northwest USA.
 
+![The menu at power-on](docs/menu.png) ![The deck, in sync](docs/card.png) ![The tracks](docs/tracks.png) ![The settings](docs/settings.png)
+
 ![Every button, knob and key: the control map](docs/control-map.png)
 
-![The deck, in sync](docs/card.png) ![The tracks](docs/tracks.png) ![The settings](docs/settings.png)
-
-It plays the MP3s of a rekordbox USB stick, or of a folder on your computer over the USB cable: tempo of +/-10 % with
+The deck plays the MP3s of a rekordbox USB stick, or of a folder on your computer over the USB cable: tempo of +/-10 % with
 key lock, cue, hot cues A to H, memory cues, loops, slip, slip rolls, beat jump, quantize, scrolling waveforms and
 playlists. One FM-1 hosts a jam, the others join, and each deck follows the leader's tempo and beat.
 
@@ -17,6 +25,14 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
 
 > Not affiliated with or endorsed by M-VAVE, JieLi, AlphaTheta or Pioneer DJ. rekordbox is a trademark of its owner,
 > named only to say which USB sticks this reads.
+
+## New in 2.0 beta, since 1.3
+
+- **DJ DECK or JAM FADER**, chosen on a menu at power-on.
+- **Wireless volume:** a deck follows the fader and shows its number and volume (first in 1.4 beta).
+- **EDIT sets beat 1** of the beat grid, paused or playing. The music does not move.
+- **USB sticks:** a slow one is tried again by itself, and you can look again without a restart.
+- **The control map** above: every button, knob and key.
 
 ## Before you install
 
@@ -31,15 +47,17 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
   cues all load and work. Also playing from a Mac.
 - **Jam on real FM-1s:** two FM1-DJ3000 decks in sync, and one FM1-DJ3000 deck in sync with an FM-1 running the ER1 drum
   machine firmware.
-- **1.5.1 beta on real FM-1s:** EDIT sets the beat grid, on one unit. A powered USB stick is read at power-on and again after
-  it is unplugged and plugged back in, and two decks jam (with a test version just before it). The new tries for a stick
-  that does not answer, and EDIT during a jam, have only been tried in a simulator.
+- **2.0 beta on real FM-1s, with the older and the newer flash chip:** the menu, and that it remembers the last mode. On one of
+  them also the deck, without a skip, and the fader with one deck. Fading between two decks has only been tried in a simulator.
+- **USB stick and EDIT on real FM-1s (test versions before 2.0):** a powered USB stick is read at power-on and again after it
+  is unplugged and plugged back in, EDIT sets the beat grid, and two decks jam. The new tries for a stick that does not
+  answer, and EDIT during a jam, have only been tried in a simulator.
 
 ## Playing
 
 **[Player's guide](docs/GUIDE.md)** · [every control on one page](CONTROLS.txt) · [how it works](docs/HOW-IT-WORKS.md)
 
-To begin:
+To begin, choose DJ DECK at power-on: SELECT chooses, SAVE starts. Then:
 
 1. **From a USB stick:** export tracks to it from rekordbox (FAT32 or exFAT). The FM-1 gives the stick no power, so use
    a powered OTG Y-cable or a powered hub. HOME opens the tracks, SELECT picks, SAVE loads, G plays.
@@ -49,10 +67,11 @@ To begin:
    `python3 tools/fm1_two.py /Volumes/YOUR_STICK`, with MP3s of 128 kb/s.
 3. **Jam:** press GLO and set JAM to HOST on one FM-1 and JOIN on the others, SAVE on each. The first to press PLAY
    leads. SEL puts a deck in sync, SEL again lets it go.
-4. **Stick not found (from 1.5.1 beta):** HOME, then SEL looks for it again. Or GLO, the USB STICK row, SAVE, with the deck
+4. **Stick not found (from 2.0 beta):** HOME, then SEL looks for it again. Or GLO, the USB STICK row, SAVE, with the deck
    paused.
-5. **Crossfader (from 1.4 beta, not in 1.3):** another FM-1 with FM1-JamFader can set the volume of each deck in the jam. The
-   top line then shows the deck's number and volume, such as 2:100%. Tested on real FM-1s with one deck.
+5. **Crossfader:** switch another FM-1 on as JAM FADER (from 2.0 beta), or use one with
+   [FM1-JamFader](https://github.com/Element83-Music/fm1-jamfader), the same fader as a firmware of its own. Its white keys fade
+   between two decks of the jam; each deck's top line shows its number and volume, such as 2:100%.
 
 The host makes an open WiFi network, FM1-JAM-XXXX, with no password. It carries only the shared beat, no music.
 
@@ -64,7 +83,7 @@ The host makes an open WiFi network, FM1-JAM-XXXX, with no password. It carries 
   comes over the computer's cable.
 - The computer's cable carries about 32 KB a second: at 160 kb/s and above, jumps make the sound skip.
 - A joining FM-1 looks for the host only while its deck is paused.
-- No mixer, second deck, EQ or effects. EDIT (from 1.5.1) moves the beat grid until another track is loaded; its BPM cannot be
+- No mixer, second deck, EQ or effects. EDIT (from 2.0) moves the beat grid until another track is loaded; its BPM cannot be
   changed.
 
 ## Building

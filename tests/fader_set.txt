@@ -1,0 +1,16 @@
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+expect page 0
+tap GLO
+wait 50
+expect page 1
+shot set.png
+turn PRESET 1
+wait 50
+shot set2.png
+turn PRESET -1
+tap HOME
+wait 50
+expect page 0

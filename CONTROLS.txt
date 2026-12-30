@@ -1,5 +1,9 @@
 FM1-DJ3000 for the M-VAVE FM-1: controls
 ==========================================
+AT POWER-ON (from 2.0): choose DJ DECK or JAM FADER. SELECT: choose   SAVE: start
+  The last one used is lit. To change mode, switch off and on. A restart by JAM or MUSIC FROM asks nothing.
+==========================================
+DJ DECK
 LOWER KEYS, white                       LOWER KEYS, black
   F  CUE (hold on the cue: plays)         F#  LOOP IN
   G  PLAY / PAUSE                         G#  LOOP OUT
@@ -22,7 +26,7 @@ KNOBS
 BUTTONS
   ENV  key lock    LFO  slip    SEQ  tempo back to 0    PLAY  play / pause
   REC  set a memory cue here (on one already: removes it)
-  EDIT  beat 1 is here: sets the beat grid, paused or playing (from 1.5.1). Until another track is loaded
+  EDIT  beat 1 is here: sets the beat grid, paused or playing (from 2.0). Until another track is loaded
   OCT- / OCT+  previous / next memory cue      SEL  SYNC (see JAM)
   HOME  deck / browse          GLO  settings, again for diagnostics
 ==========================================
@@ -33,7 +37,7 @@ JAM: several FM-1s in time, over their own WiFi
   SEL once:  SYNC on, your BPM and beat follow the leader (QUANTIZE off: BPM only)
   A / B:     nudge, and it stays where you leave it
   SEL again: SYNC off, your BPM is kept
-  EDIT moves the grid, not the sound: SEL off and on lines the track up on it (from 1.5.1)
+  EDIT moves the grid, not the sound: SEL off and on lines the track up on it (from 2.0)
   Turning the pitch knob also turns SYNC off.
   With JAM on, play from a USB stick: pads over the computer's cable will gap.
 
@@ -42,9 +46,13 @@ JAM: several FM-1s in time, over their own WiFi
 
 BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESETS: a page   SEL: sort
           A track loads only while the deck is paused.
-          No stick found: SEL looks for it again (from 1.5.1).
+          No stick found: SEL looks for it again (from 2.0).
 SETTINGS  MUSIC FROM: turn PRESETS to USB STICK or COMPUTER, press SAVE. It is remembered.
-          USB STICK (from 1.5.1): press SAVE to read the stick again. Pause first, then load the track again.
+          USB STICK (from 2.0): press SAVE to read the stick again. Pause first, then load the track again.
+==========================================
+JAM FADER (from 2.0): this FM-1 is the crossfader for up to five decks. It plays no sound itself.
+  White keys: the fader, lowest F all left, top G all right. Middle F and G together: the exact middle.
+  OCT- / OCT+: the next deck on the left / right      GLO: HOST or JOIN (PRESETS turns it, SAVE)
 ==========================================
 GOOD TO KNOW
   MP3 only. Cues you set on the FM-1 last until you load another track.

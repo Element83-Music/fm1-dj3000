@@ -33,10 +33,13 @@ static uint32_t jam_us(void)             /* microseconds, 32 bits round (the pla
     rest = d % 24u;
     return us;
 }
-int jam_net_out(uint8_t *b) { return jam_step(&jam, jam_us(), b) != 0; }
+static int fd_net_out(uint8_t *b);
+int jam_net_out(uint8_t *b) { return mode == MODE_FADER ? fd_net_out(b) : jam_step(&jam, jam_us(), b) != 0; }
 void jam_net_in(const uint8_t *b, uint32_t n)
 {
-    if (!fade_recv(&fade, b, n, plat_ms()))
+    if (mode == MODE_FADER)
+        jam_recv(&jam, b, n, jam_us());
+    else if (!fade_recv(&fade, b, n, plat_ms()))
         jam_recv(&jam, b, n, jam_us());
 }
 

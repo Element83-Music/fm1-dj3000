@@ -14,7 +14,7 @@ gcc -std=gnu11 -w -Ibase/bsp/chip -Ibase/bsp/tests/stub tests/usb_again_test.c -
     && echo "ok    usb_again" || { echo "FAIL  usb_again (tests/out/usb_again.log)"; bad=1; }
 gcc -std=gnu99 -w -Iapp tests/grid_test.c -lm -o tests/out/grid_test && tests/out/grid_test > tests/out/grid_test.log 2>&1 \
     && echo "ok    grid_test" || { echo "FAIL  grid_test (tests/out/grid_test.log)"; bad=1; }
-[ $# -gt 0 ] || set -- browse cue loops pitch rolls slip mac macpads jam1 jam2 jam3 fader rescan grid jam4
+[ $# -gt 0 ] || set -- browse cue loops pitch rolls slip mac macpads jam1 jam2 jam3 fader rescan grid jam4 menu fader_four fader_keys fader_kinds fader_lost fader_set fader_two
 for t; do
     mkdir -p "tests/out/$t"
     { app/build/host/fm1dj3000_host "tests/$t.txt" "tests/out/$t" > "tests/out/$t.log" 2>&1; echo $? > "tests/out/$t.rc"; } &

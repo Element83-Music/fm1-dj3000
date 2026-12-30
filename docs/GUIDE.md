@@ -11,6 +11,12 @@ key, to print. [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains what happens inside.
 - A powered OTG Y-cable or powered USB hub for the stick, because the FM-1 gives it no power. Or a Mac and a USB cable.
 - Headphones or a speaker.
 
+## At power-on (from 2.0)
+
+A menu asks what this FM-1 is: **DJ DECK**, or **JAM FADER**, a wireless crossfader for the decks of a jam. SELECT chooses and
+SAVE starts it; the last one used is lit. To change, switch the FM-1 off and on. The rest of this guide is about the deck. For
+the fader, see [FM1-JamFader](https://github.com/Element83-Music/fm1-jamfader): it is the same one, with the same controls.
+
 ## Your first track, from a USB stick
 
 > Tested on two real FM-1s. If a track loads and runs but makes no sound, check that it is an MP3: other formats do not
@@ -74,7 +80,7 @@ be 128 kb/s already. Ctrl-C stops either one. To go back to a stick, set MUSIC F
   been anyway.
 - **LFO** is slip: loops and hot cues play over the top while the track keeps its place underneath.
 - **D** and **E** jump back and forward. KNOB 2 sets how far, from 1 to 64 beats.
-- **EDIT** (from 1.5.1) sets the beat grid: press it on the first beat of a bar, paused or playing, when the grid from
+- **EDIT** (from 2.0) sets the beat grid: press it on the first beat of a bar, paused or playing, when the grid from
   rekordbox is off. It moves the grid, not the music, and it lasts until you load another track. It does not change the
   BPM. In a jam, press SEL off and on afterwards to line the track up.
 - **QUANTIZE** (the top G) puts cues, loops and jumps on the beat. Leave it on unless you want them exactly where you press.

@@ -1,0 +1,77 @@
+# Things going wrong: packets lost, the fader gone, a deck gone, more decks than numbers, the leader gone
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+deck 1 on
+deck 1 lead
+deck 1 play
+wait 300
+deck 2 on
+deck 2 play
+wait 1500
+loss 50
+tapkey 26
+wait 400
+expect v1 0
+expect v2 4096
+tapkey 0
+wait 400
+expect v1 4096
+expect v2 0
+loss 0
+tapkey 26
+wait 60
+# the network gone altogether for 5 s: every volume as it was
+loss 100
+wait 5000
+expect h2 0
+expect v1 0
+expect v2 4096
+loss 0
+wait 1500
+expect h2 1
+expect v1 0
+expect v2 4096
+# the leader (1) goes: a deck carries the beat, never the fader
+deck 1 off
+wait 9000
+expect leads 0
+expect j2 1
+# its side is empty: not there
+tapkey 0
+wait 60
+expect pos 30
+expect v2 4096
+# back: the same number, still silent
+deck 1 on
+wait 1500
+expect n1 1
+expect v1 0
+# five numbers, a sixth deck waits silent
+deck 3 on
+wait 700
+deck 4 on
+wait 700
+deck 5 on
+wait 1500
+deck 6 on
+wait 1500
+expect n5 5
+expect n6 0
+expect v6 0
+# one goes: its number is free
+deck 4 off
+wait 8000
+expect n6 4
+expect v6 0
+expect v2 4096
+# all gone: the fader does not hold on to the beat
+deck 1 off
+deck 2 off
+deck 3 off
+deck 5 off
+deck 6 off
+wait 16000
+expect leads 0
+expect peers 0

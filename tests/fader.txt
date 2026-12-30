@@ -1,4 +1,6 @@
 wait 2600
+tap SAVE
+wait 300
 tap GLO
 turn SELECT 1
 turn PRESET 2

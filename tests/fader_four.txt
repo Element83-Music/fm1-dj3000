@@ -1,0 +1,110 @@
+# Four decks: 1 and 2 on the fader, all the way over on 2, then 3 takes the empty side: 2 to 3
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+shot none.png
+expect on 0
+# nobody here: a key does nothing
+tapkey 0
+expect on 0
+deck 1 on
+deck 1 lead
+deck 1 play
+wait 2000
+expect n1 1
+expect left 1
+expect right 0
+expect v1 4096
+shot one.png
+# no second deck: not to the right
+tapkey 26
+expect on 0
+deck 2 on
+deck 2 play
+wait 1500
+expect right 2
+# until the first white key nothing changes
+expect v1 4096
+expect v2 4096
+shot ready.png
+tapkey 0
+wait 60
+expect on 1
+expect v1 4096
+expect v2 0
+# through the middle, hard steps
+tapkey 12
+wait 60
+expect pos 14
+expect v1 >2896
+expect v2 <2896
+tapkey 26
+wait 60
+expect v1 0
+expect v2 4096
+shot two.png
+# 3 and 4 join: silent
+deck 3 on
+wait 700
+deck 4 on
+quiet
+wait 1500
+expect n3 3
+expect n4 4
+deck 3 play
+wait 700
+expect v3 0
+expect v4 0
+# the live side cannot be changed
+tap OCT+
+wait 100
+expect right 2
+expect v2 4096
+shot live.png
+# the silent one can: 3 on the left. The black keys do nothing
+tapkey 10
+tapkey 5
+wait 50
+expect left 1
+tap OCT-
+wait 100
+expect left 3
+expect v1 0
+expect v2 4096
+expect v3 0
+quiet
+# 2 to 3
+tapkey 14
+wait 60
+expect v2 >2896
+expect v3 <2896
+shot mix.png
+tapkey 0
+wait 60
+expect v3 4096
+expect v2 0
+expect v1 0
+expect m1 0
+expect m4 0
+# then 4 on the right
+tap OCT+
+wait 60
+expect right 4
+tapkey 26
+wait 60
+expect v4 4096
+expect v3 0
+# round and round, past the other side's deck and the empty number 5: 3 is silent now, so 1, 2, 3 again
+expect left 3
+tap OCT-
+wait 50
+expect left 1
+tap OCT-
+wait 50
+expect left 2
+tap OCT-
+wait 50
+expect left 3
+expect v4 4096
+expect right 4

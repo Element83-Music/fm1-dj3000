@@ -1,0 +1,55 @@
+# The keys: the exact middle, slides, every step
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+deck 1 on
+deck 1 lead
+deck 1 play
+wait 300
+deck 2 on
+deck 2 play
+wait 1500
+key 12 down
+key 14 down
+wait 300
+expect pos 15
+expect v1 2896
+expect v2 2896
+shot middle.png
+# let go together: it stays
+key 12 up
+wait 30
+key 14 up
+wait 400
+expect pos 15
+# a slide over the middle, stopping on the right middle key
+key 11 down
+wait 40
+key 12 down
+wait 20
+key 11 up
+wait 40
+key 14 down
+wait 20
+key 12 up
+wait 400
+expect pos 16
+key 16 down
+wait 20
+key 14 up
+wait 200
+expect pos 18
+key 16 up
+wait 200
+expect pos 18
+strum 0 15 30
+wait 900
+expect pos 30
+expect v2 4096
+expect v1 0
+strum 15 0 30
+wait 900
+expect pos 0
+expect v1 4096
+expect v2 0

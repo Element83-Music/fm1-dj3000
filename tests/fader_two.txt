@@ -1,0 +1,16 @@
+wait 2600
+turn SELECT 1
+tap SAVE
+wait 1500
+deck 1 on
+deck 1 play
+wait 700
+deck 2 on
+wait 1500
+tap OCT-
+wait 60
+expect left 1
+expect right 2
+tap OCT+
+wait 60
+expect right 2
