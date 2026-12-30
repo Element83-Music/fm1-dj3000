@@ -1,0 +1,54 @@
+# EDIT in a jam: a follower's sound stays, SEL twice lines it up; a leader takes the shared beat along
+wait 2600
+tap GLO
+turn SELECT 1
+turn PRESET 2
+tap SAVE
+wait 2600
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+jampeer lead 140000
+wait 2500
+tapkey 2
+wait 1000
+tap SEL
+wait 4000
+expect sync 1
+expect apart >-60
+expect apart <60
+# somewhere in the beat: the grid moves, the track does not follow it
+wait 130
+tap EDIT
+wait 4000
+expect sync 1
+expect skips 0
+expect audio_err >-10
+expect audio_err <10
+tap SEL
+wait 200
+tap SEL
+wait 3000
+expect sync 1
+expect apart >-60
+expect apart <60
+# leading
+press FX
+wait 900
+release FX
+wait 1500
+expect jam 1
+wait 170
+tap EDIT
+wait 3000
+expect apart >-60
+expect apart <60
+expect bars >-30
+expect bars <30
+expect skips 0

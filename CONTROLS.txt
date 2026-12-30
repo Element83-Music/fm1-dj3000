@@ -22,6 +22,7 @@ KNOBS
 BUTTONS
   ENV  key lock    LFO  slip    SEQ  tempo back to 0    PLAY  play / pause
   REC  set a memory cue here (on one already: removes it)
+  EDIT  beat 1 is here: sets the beat grid, paused or playing (from 1.5.1). Until another track is loaded
   OCT- / OCT+  previous / next memory cue      SEL  SYNC (see JAM)
   HOME  deck / browse          GLO  settings, again for diagnostics
 ==========================================
@@ -32,6 +33,7 @@ JAM: several FM-1s in time, over their own WiFi
   SEL once:  SYNC on, your BPM and beat follow the leader (QUANTIZE off: BPM only)
   A / B:     nudge, and it stays where you leave it
   SEL again: SYNC off, your BPM is kept
+  EDIT moves the grid, not the sound: SEL off and on lines the track up on it (from 1.5.1)
   Turning the pitch knob also turns SYNC off.
   With JAM on, play from a USB stick: pads over the computer's cable will gap.
 
@@ -40,9 +42,9 @@ JAM: several FM-1s in time, over their own WiFi
 
 BROWSE    SELECT: move   SAVE: open or load   OCT-: back   PRESETS: a page   SEL: sort
           A track loads only while the deck is paused.
-          No stick found: SEL looks for it again (from 1.5).
+          No stick found: SEL looks for it again (from 1.5.1).
 SETTINGS  MUSIC FROM: turn PRESETS to USB STICK or COMPUTER, press SAVE. It is remembered.
-          USB STICK (from 1.5): press SAVE to read the stick again. Pause first, then load the track again.
+          USB STICK (from 1.5.1): press SAVE to read the stick again. Pause first, then load the track again.
 ==========================================
 GOOD TO KNOW
   MP3 only. Cues you set on the FM-1 last until you load another track.

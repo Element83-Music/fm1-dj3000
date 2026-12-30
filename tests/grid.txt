@@ -1,0 +1,78 @@
+# EDIT: beat 1 set here, paused and playing
+wait 2600
+tap EDIT
+usbdisk tests/out/stick.img
+wait 400
+tap HOME
+wait 100
+turn SELECT 1
+tap SAVE
+wait 500
+tap SAVE
+wait 1500
+expect loaded 1
+expect beat 1
+expect grid_t0 290
+# paused, 150 ms on: beat 1 there, the cue point (on the old first beat) along, the playhead not moved
+turn PRESET 1
+wait 100
+turn PRESET 1
+wait 100
+turn PRESET 1
+wait 100
+expect position 320
+expect phase >25
+tap EDIT
+wait 100
+expect position 320
+expect phase >-2
+expect phase <2
+expect beat 1
+expect cue 320
+shot paused.png
+# playing, on the third beat or so: the sound goes on
+tapkey 2
+wait 5000
+shot before.png
+press EDIT
+wait 10
+expect beat 1
+expect phase >-2
+expect phase <25
+release EDIT
+shot on.png
+expect playing 1
+wait 1000
+expect audio 4
+expect skips 0
+expect audio_err >-10
+expect audio_err <10
+# a loop of four beats, on the new grid
+tapkey 7
+wait 100
+expect loop_x8 32
+wait 3000
+expect skips 0
+tapkey 7
+# in a roll, and in slip
+key 17 down
+wait 200
+tap EDIT
+wait 200
+key 17 up
+wait 500
+expect roll 0
+expect skips 0
+# in a list EDIT does nothing
+tap HOME
+wait 100
+tapkey 2
+wait 200
+tap EDIT
+# another track: its own grid again
+turn SELECT 1
+tap SAVE
+wait 1500
+expect loaded 2
+expect grid_t0 25
+shot next.png

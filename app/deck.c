@@ -183,6 +183,66 @@ int32_t grid_index_at(const grid_t *g, double ms)
     return (int32_t)i;
 }
 
+int grid_set_one(grid_t *g, double ms, int32_t *by)
+{
+    grid_build_t b;
+    grid_t ng;
+    double len, last;
+    int32_t a, m, d, t, turn, front = 0;
+    uint32_t i, k;
+    if (!g->n || !g->nbc || !g->bc_bpm[0] || !g->bc_bpm[g->nbc - 1u] || ms < 0)
+        return -1;
+    a = grid_index_at(g, ms);
+    if (a < 0) {                         /* before the grid: a beat carried back */
+        len = 6000000.0 / g->bc_bpm[0];
+        m = (int32_t)(((double)g->t0 - ms) / len + 0.5);
+        a = -m;
+        d = (int32_t)(ms + m * len - (double)g->t0 + (ms + m * len < (double)g->t0 ? -0.5 : 0.5));
+    } else if ((uint32_t)a + 1u >= g->n) {   /* after it: carried on */
+        len = 6000000.0 / g->bc_bpm[g->nbc - 1u];
+        last = (double)grid_time(g, g->n - 1u);
+        m = (int32_t)((ms - last) / len + 0.5);
+        a = (int32_t)g->n - 1 + m;
+        d = (int32_t)(ms - m * len - last + (ms - m * len < last ? -0.5 : 0.5));
+    } else {                             /* the nearest */
+        double t0 = (double)grid_time(g, (uint32_t)a), t1 = (double)grid_time(g, (uint32_t)a + 1u);
+        if (ms - t0 > t1 - ms)
+            a++, t0 = t1;
+        d = (int32_t)(ms - t0 + (ms < t0 ? -0.5 : 0.5));
+    }
+    /* the bars turned so that beat a is a first one (a beat outside the grid counted on from its end) */
+    if (a < 0)
+        turn = -(grid_bar(g, 0) - 1 + a);
+    else if ((uint32_t)a >= g->n)
+        turn = -(grid_bar(g, g->n - 1u) - 1 + (a - (int32_t)g->n + 1));
+    else
+        turn = -(grid_bar(g, (uint32_t)a) - 1);
+    len = 6000000.0 / g->bc_bpm[0];
+    t = (int32_t)g->t0 + d;
+    if (t > 0)
+        front = (int32_t)((double)t / len);   /* the beats there is room for before the first */
+    if (grid_begin(&b, &ng, g->n + (uint32_t)front))
+        return -1;
+    for (m = front; m > 0; m--)
+        grid_add(&b, ((grid_bar(g, 0) - 1 + turn - m) & 3) + 1, g->bc_bpm[0], (uint32_t)((double)t - m * len + 0.5));
+    for (i = 0, k = 0; i < g->n; i++) {
+        if (i)
+            t += (int32_t)(g->d[i] & 0x1FFFu);
+        while (k + 1u < g->nbc && g->bc_beat[k + 1u] <= i)
+            k++;
+        if (t >= 0)                      /* (moved out before the track's start: gone) */
+            grid_add(&b, (((int32_t)(g->d[i] >> 13 & 3u) + turn) & 3) + 1, g->bc_bpm[k], (uint32_t)t);
+    }
+    if (!ng.n)
+        b.bad = 1;
+    if (grid_end(&b))
+        return -1;
+    grid_free(g);
+    *g = ng;
+    *by = d;
+    return 0;
+}
+
 /* ----------------------------------------------------------------- the decks */
 void deck_init(deck_t *d, int number)
 {

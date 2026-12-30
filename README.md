@@ -31,8 +31,9 @@ a mixer, effects and Pro DJ Link. If you want those, use his.
   cues all load and work. Also playing from a Mac.
 - **Jam on real FM-1s:** two FM1-DJ3000 decks in sync, and one FM1-DJ3000 deck in sync with an FM-1 running the ER1 drum
   machine firmware.
-- **1.5 beta on real FM-1s:** a powered USB stick is read at power-on and again after it is unplugged and plugged back in,
-  and two decks jam. The new tries for a stick that does not answer have only been tried on a model of the USB port.
+- **1.5.1 beta on real FM-1s:** EDIT sets the beat grid, on one unit. A powered USB stick is read at power-on and again after
+  it is unplugged and plugged back in, and two decks jam (with a test version just before it). The new tries for a stick
+  that does not answer, and EDIT during a jam, have only been tried in a simulator.
 
 ## Playing
 
@@ -48,7 +49,7 @@ To begin:
    `python3 tools/fm1_two.py /Volumes/YOUR_STICK`, with MP3s of 128 kb/s.
 3. **Jam:** press GLO and set JAM to HOST on one FM-1 and JOIN on the others, SAVE on each. The first to press PLAY
    leads. SEL puts a deck in sync, SEL again lets it go.
-4. **Stick not found (from 1.5 beta):** HOME, then SEL looks for it again. Or GLO, the USB STICK row, SAVE, with the deck
+4. **Stick not found (from 1.5.1 beta):** HOME, then SEL looks for it again. Or GLO, the USB STICK row, SAVE, with the deck
    paused.
 5. **Crossfader (from 1.4 beta, not in 1.3):** another FM-1 with FM1-JamFader can set the volume of each deck in the jam. The
    top line then shows the deck's number and volume, such as 2:100%. Tested on real FM-1s with one deck.
@@ -63,7 +64,8 @@ The host makes an open WiFi network, FM1-JAM-XXXX, with no password. It carries 
   comes over the computer's cable.
 - The computer's cable carries about 32 KB a second: at 160 kb/s and above, jumps make the sound skip.
 - A joining FM-1 looks for the host only while its deck is paused.
-- No mixer, second deck, EQ, effects or beat grid editing.
+- No mixer, second deck, EQ or effects. EDIT (from 1.5.1) moves the beat grid until another track is loaded; its BPM cannot be
+  changed.
 
 ## Building
 

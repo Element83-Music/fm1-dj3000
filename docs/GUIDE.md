@@ -74,6 +74,9 @@ be 128 kb/s already. Ctrl-C stops either one. To go back to a stick, set MUSIC F
   been anyway.
 - **LFO** is slip: loops and hot cues play over the top while the track keeps its place underneath.
 - **D** and **E** jump back and forward. KNOB 2 sets how far, from 1 to 64 beats.
+- **EDIT** (from 1.5.1) sets the beat grid: press it on the first beat of a bar, paused or playing, when the grid from
+  rekordbox is off. It moves the grid, not the music, and it lasts until you load another track. It does not change the
+  BPM. In a jam, press SEL off and on afterwards to line the track up.
 - **QUANTIZE** (the top G) puts cues, loops and jumps on the beat. Leave it on unless you want them exactly where you press.
 
 ## Your first jam

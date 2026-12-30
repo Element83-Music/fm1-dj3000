@@ -31,6 +31,9 @@ int grid_begin(grid_build_t *b, grid_t *g, uint32_t beats_hint);
 void grid_add(grid_build_t *b, int beat_in_bar, uint32_t bpm100, uint32_t time_ms);
 int grid_end(grid_build_t *b);
 void grid_free(grid_t *g);
+/* the whole grid moved, by half a beat at most, so that a beat is at ms, the first of its bar; carried back to the
+ * track's start at the first beat's tempo. *by: how far (ms). 0 = done, -1 = no grid or no memory (left as it was) */
+int grid_set_one(grid_t *g, double ms, int32_t *by);
 /* Foton's DJLinkSimulator.makeTrack grid: beats at Int(i * 60000 / bpm), in bar i % 4 + 1, for `seconds` */
 int grid_constant(grid_t *g, double bpm, int seconds);
 uint32_t grid_time(const grid_t *g, uint32_t i);

@@ -170,6 +170,7 @@ static struct {
     uint8_t slip;                        /* SLIP on */
     uint8_t slip_hot, slip_pause;        /* a pad held in slip (index + 1); paused in slip */
     uint8_t rollkey, rec_used;           /* the roll's key held (index + 1); REC held and used meanwhile */
+    uint8_t grid_set;                    /* the grid set by hand (EDIT lit) */
     int set_row;
 } ui;
 static void set_later(void)              /* the settings kept 3 s after the last change, and only while paused */
@@ -945,6 +946,8 @@ static double roll_start;
 static double sync_bend(void);
 static void sync_wait(void);
 static void jam_play_starts(void);
+static void line_from_deck(void);
+static int jam_leads(void);
 static void tempo_apply(void)
 {
     double p = tempo.base / 100.0, t = now_s();
@@ -1354,8 +1357,34 @@ static void jump_key(int dir)            /* (a loop running goes along: the same
         beat_jump(D, dir);
 }
 
+static void grid_key(void)               /* EDIT: the beat heard here (or the playhead, paused) is a bar's first. The grid
+                                          * moves, not the sound; until another track is loaded (the drive is never
+                                          * written) */
+{
+    int32_t by;
+    uint32_t was = D->track.grid.n ? D->track.grid.t0 : 0;
+    if (!D->rekordbox_id) {
+        app_say("GRID", "NO TRACK LOADED");
+        return;
+    }
+    if (grid_set_one(&D->track.grid, deck_position(D, now_s()), &by)) {
+        app_say("GRID", D->track.grid.n ? "NO MEMORY" : "THIS TRACK HAS NONE");
+        return;
+    }
+    if (D->has_cue_point && D->cue_point_ms == (double)was && (int32_t)was + by >= 0)
+        D->cue_point_ms = (double)((int32_t)was + by);   /* (the cue point on the old first beat, as loaded: along) */
+    hot_wait.n = 0;
+    ui.grid_set = 1;
+    ui.points++;
+    sync_wait();                         /* (SYNC: held from here where it is; SEL off and on lines it up) */
+    if (jam_leads() && D->playing && !D->cue_playing)
+        line_from_deck();                /* the leader: the shared beat is the one just set */
+    app_say("GRID", "BEAT 1 IS HERE");
+}
+
 static void deck_clear_state(void)       /* (a new track) */
 {
+    ui.grid_set = 0;
     rolling = 0;
     hot_wait.n = 0;
     slip_drop();
@@ -1678,6 +1707,8 @@ static void input(void)
         }
         if (down >> B_SEL & 1u)
             sync_key();
+        if (down >> B_EDIT & 1u)
+            grid_key();
         break;
     case PG_BROWSE:
         if (lib.state != LIB_READY) {
@@ -2292,6 +2323,8 @@ static void lights(void)
         b |= 1u << B_SEQ;
     if (sy.on)
         b |= 1u << B_SEL;
+    if (ui.grid_set)
+        b |= 1u << B_EDIT;
     if (jam_on && jam_leads())
         b |= 1u << B_FX;
     *(set.quant ? &k : &dim) |= 1u << K_QUANT;
@@ -2712,6 +2745,8 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "playing")) *got = D->playing;
     else if (!strcmp(what, "cue_playing")) *got = D->cue_playing;
     else if (!strcmp(what, "grid")) *got = (int)D->track.grid.n;
+    else if (!strcmp(what, "beat")) { double f; *got = bar_beat(D, pos, &f); }   /* 1..4 */
+    else if (!strcmp(what, "grid_t0")) *got = (int)D->track.grid.t0;
     else if (!strcmp(what, "tempo")) *got = tempo.base;
     else if (!strcmp(what, "pitch100")) *got = (int)djl_round(D->pitch * 100);
     else if (!strcmp(what, "bpm100")) *got = (int)djl_round(base_bpm() * 100);
